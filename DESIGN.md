@@ -223,7 +223,7 @@ Nine Notion select-tag pairs (`tag-*-bg` with `tag-*`): gray, brown, orange, yel
 ### Named Rules
 **The One Actor Rule.** Action blue is the only color that means "you can do something." Tag colors never appear on buttons, links or controls.
 
-**The Class Owns Its Hue Rule.** Each class keeps one select-tag color everywhere it appears: its to-do tag, its table tag, and its sidebar square. A new class gets an unused hue, never a reused one. Hues are reserved for classes: the only non-class colored tag is Test (red). Day tags (A day, B day), the other kind tags (Quiz, Project, Due) and the sync-source tag are all gray.
+**The Class Owns Its Hue Rule.** Each class keeps one select-tag color everywhere it appears: its to-do tag, its table tag, and its sidebar square. A new class gets an unused hue, never a reused one. Hues are reserved for classes: the only non-class colored tags are Test and an overdue reminder (both red). Day tags (A day, B day), the other kind tags (Quiz, Project, Due) and the sync-source tag are all gray.
 
 **The Pair Swap Rule.** Every color changes as a light/dark pair under the same token. Never hard-code a light value into a component; the only literal is the white label and checkmark on action blue.
 

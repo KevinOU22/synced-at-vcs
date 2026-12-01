@@ -8,6 +8,8 @@ Every hour from 3 to 9 PM on school days, Synced@VCS reads the **Homework** sect
 - **From today's classes:** what today's classes assigned.
 - **Coming up:** quizzes, tests, projects and due dates across both days, including ones mentioned outside the Homework section.
 - **Checkboxes** that stay checked, a short title and summary for each assignment, and the teacher's full text with links.
+- **Class pages:** click a class to see its homework, a timeline of the next few class days (homework due, quizzes, tests), recent lessons, and the lesson plan link.
+- **Reminders and Notes:** your own to-dos (ones due tomorrow also show under Due tomorrow) and free-form notes, saved in your app.
 
 It runs inside the Claude desktop app as a Claude artifact. You can install it as a Mac app with its own Dock icon, and the badge counts what's left for tonight.
 

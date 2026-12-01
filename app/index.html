@@ -48,6 +48,7 @@
   }
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--blue-soft); }
@@ -183,6 +184,50 @@ tr.done .nm { text-decoration: line-through; }
 .th-in { display: inline-flex; align-items: center; gap: 6px; }
 
 .empty { color: var(--fg-3); font-size: 15px; padding: 6px 2px; }
+
+/* ---------- inputs (Notion-style: borderless until hovered or focused) ---------- */
+.field { font: inherit; color: var(--fg); background: transparent; border: 0; border-radius: 4px; padding: 4px 6px; }
+.field::placeholder { color: var(--fg-3); }
+.field:hover { background: var(--hover); }
+.field:focus { outline: none; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line-2); }
+.addrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 14px; padding: 6px; border: 1px solid var(--line); border-radius: 6px; }
+.addrow .field.text { flex: 1 1 240px; min-width: 0; }
+.addrow input[type="date"] { color: var(--fg-2); }
+.tbtn.solid { background: var(--blue); color: #fff; padding: 0 12px; font-weight: 500; }
+.tbtn.solid:hover { background: var(--blue); color: #fff; filter: brightness(1.08); }
+.del { opacity: 0; width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 5px; color: var(--fg-3); flex: 0 0 auto; }
+.todo:hover .del, .note:hover .del, .del:focus-visible { opacity: 1; }
+.del:hover { background: var(--hover); color: var(--t-red); }
+.todo.rem .row-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.todo.rem .line { flex-wrap: nowrap; }
+.todo.rem .line .ttl { flex: 1 1 auto; min-width: 0; }
+details.done-list > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: var(--fg-2); font-size: 14px; padding: 2px 6px 2px 2px; border-radius: 4px; margin-top: 14px; }
+details.done-list > summary::-webkit-details-marker { display: none; }
+details.done-list > summary:hover { background: var(--hover); }
+details.done-list[open] > summary svg { transform: rotate(90deg); }
+
+/* ---------- notes ---------- */
+.note { border-top: 1px solid var(--line); padding: 14px 0 10px; }
+.note:first-of-type { border-top: 0; }
+.note .nt { width: 100%; font-size: 24px; font-weight: 600; padding: 2px 6px; margin-left: -6px; }
+.note .nb { font-size: 16px; width: 100%; resize: none; overflow: hidden; min-height: 52px; line-height: 1.55; padding: 4px 6px; margin-left: -6px; }
+.note .meta { display: flex; align-items: center; gap: 8px; color: var(--fg-3); font-size: 12px; margin-top: 2px; }
+
+/* ---------- class timeline ---------- */
+.tl { margin-top: 8px; border-top: 1px solid var(--line); }
+.tl-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.tl-date { font-size: 14px; color: var(--fg-2); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tl-date b { color: var(--fg); font-weight: 600; }
+.tl-items { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tl-item { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; overflow-wrap: anywhere; }
+.tl-item .tag { flex: 0 0 auto; }
+.tl-none { color: var(--fg-3); font-size: 14px; }
+.lessons { margin-top: 6px; }
+.lessons a { display: flex; align-items: baseline; gap: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.lessons a:hover { background: var(--hover); }
+.lessons .lt { flex: 0 0 150px; color: var(--fg-2); font-size: 14px; }
+.lessons .lh { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .tl-row { grid-template-columns: 1fr; gap: 4px; } .lessons .lt { flex-basis: 110px; } }
 .foot { margin-top: 48px; font-size: 13px; color: var(--fg-3); }
 
 @media (max-width: 760px) {
@@ -201,6 +246,8 @@ tr.done .nm { text-decoration: line-through; }
   <aside class="side" aria-label="Sections">
     <div class="ws"><span class="logo" id="ws-logo"></span><span>Synced@VCS</span></div>
     <nav class="nav" id="nav-main"></nav>
+    <div class="nav-h">Personal</div>
+    <nav class="nav" id="nav-mine"></nav>
     <div class="nav-h">A day</div>
     <nav class="nav" id="nav-a"></nav>
     <div class="nav-h">B day</div>
@@ -223,6 +270,7 @@ tr.done .nm { text-decoration: line-through; }
     </header>
     <div class="scroll" id="scroll">
       <article class="doc">
+        <div id="view-day">
         <div class="page-icon" id="page-icon"></div>
         <h1 id="title">Loading…</h1>
         <div class="props" id="props"></div>
@@ -243,6 +291,8 @@ tr.done .nm { text-decoration: line-through; }
           <div id="coming-list"></div>
         </section>
         <p class="foot">Only the Homework section of each class's Lesson Plans &amp; Homework page counts as homework. Coming up also picks up dates mentioned elsewhere in the lesson. Synced@VCS checks Learn@VCS every hour from 3 to 9 PM on school days.</p>
+        </div>
+        <div id="view-page" hidden></div>
       </article>
     </div>
   </div>
@@ -270,6 +320,11 @@ tr.done .nm { text-decoration: line-through; }
     download: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
     hash: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+    bell: '<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/>',
+    note: '<path d="M6 3.5h8.5L19 8v12.5H6Z"/><path d="M14 3.5V8h5"/><path d="M9 12.5h7M9 16h5"/>',
+    book: '<path d="M5 4.5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5Z"/><path d="M19 4.5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    trash: '<path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 13h9l1-13"/>',
   };
   const icon = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
@@ -307,7 +362,13 @@ tr.done .nm { text-decoration: line-through; }
   const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
 
   // ---------- state ----------
-  const state = { today: todayIso(), selected: onOrBeforeSchoolDay(todayIso()), days: {}, checks: new Set(), loaded: false, busy: false, progress: "", banner: null };
+  function parseHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === "reminders" || h === "notes") return { type: h };
+    if (h.startsWith("class-")) return { type: "class", key: h.slice(6) };
+    return { type: "day" };
+  }
+  const state = { view: parseHash(), reminders: [], notes: [], today: todayIso(), selected: onOrBeforeSchoolDay(todayIso()), days: {}, checks: new Set(), loaded: false, busy: false, progress: "", banner: null };
   let db = null, desktop = null;
 
   const $ = (id) => document.getElementById(id);
@@ -333,7 +394,7 @@ tr.done .nm { text-decoration: line-through; }
   // ---------- render ----------
   function renderSide(doc) {
     const nav = $("nav-main"); nav.replaceChildren();
-    const dueCount = doc ? openTonight(doc).length : 0;
+    const dueCount = doc ? openTonight(doc).length + openReminders(doc.date).length : 0;
     const t = doc ? dayTypeFor(doc.date) : null;
     const todayCount = doc && t ? (doc.classes || []).filter((c) => c.day === t && (c.status === "ok" || c.status === "no_section") && !c.noHomework && (c.homework || []).length && !state.checks.has(hwId(c))).length : 0;
     const upCount = doc ? upcomingFor(doc).filter((u) => !state.checks.has(upId(u))).length : 0;
@@ -342,17 +403,28 @@ tr.done .nm { text-decoration: line-through; }
       const a = el("a"); a.href = "#" + id;
       a.append(ic(ico), el("span", null, label));
       if (n) a.append(el("span", "count", String(n)));
-      a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); });
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (state.view.type !== "day") { goView("day"); requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ block: "start" })); }
+        else document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       nav.append(a);
+    }
+    const mine = $("nav-mine"); mine.replaceChildren();
+    const openRem = state.reminders.filter((r) => !r.done).length;
+    for (const [key, ico, label, n] of [["reminders", "bell", "Reminders", openRem], ["notes", "note", "Notes", state.notes.length]]) {
+      const a = el("a"); a.href = "#" + key;
+      if (state.view.type === key) a.classList.add("on");
+      a.append(ic(ico), el("span", null, label));
+      if (n) a.append(el("span", "count", String(n)));
+      mine.append(a);
     }
     for (const day of ["A", "B"]) {
       const box = $("nav-" + day.toLowerCase()); box.replaceChildren();
       for (const c of CLASSES.filter((x) => x.day === day)) {
-        const rec = doc && (doc.classes || []).find((x) => x.key === c.key);
         const a = el("a");
-        a.href = rec && rec.url && rec.url.startsWith("https://") ? rec.url : `${SITE}/course/view.php?id=${c.courseId}&section=2`;
-        a.target = "_blank"; a.rel = "noopener";
-        a.title = "Open " + c.name + " lesson plans on Learn@VCS";
+        a.href = "#class-" + c.key;
+        if (state.view.type === "class" && state.view.key === c.key) a.classList.add("on");
         const dot = el("span", "dot"); dot.style.color = `var(--t-${c.color})`;
         a.append(dot, el("span", null, c.name));
         box.append(a);
@@ -469,9 +541,10 @@ tr.done .nm { text-decoration: line-through; }
     const sortWork = (a, b) => { const w = (c) => ((c.status === "ok" || c.status === "no_section") && !c.noHomework ? 0 : 1); return w(a) - w(b); };
     const tomorrowRows = rows.filter((c) => !t || c.day !== t).sort(sortWork);
     const todayRows = t ? rows.filter((c) => c.day === t).sort(sortWork) : [];
-    const open = openTonight(doc).length;
+    const open = openTonight(doc).length + openReminders(date).length;
     $("tonight-lead").textContent = open ? `${open} left for tonight. These are from each class's last lesson, so they're due at tomorrow's class.` : "Nothing left to do for tomorrow's classes.";
     for (const c of tomorrowRows) tl.append(todoBlock(c, date, "tomorrow"));
+    for (const r of openReminders(date)) tl.append(reminderRow(r, date));
     if (!t) { $("today-lead").textContent = "The A/B day isn't known for this date, so every class is listed above."; }
     for (const c of todayRows) dl.append(todoBlock(c, date, "today"));
 
@@ -510,16 +583,231 @@ tr.done .nm { text-decoration: line-through; }
     if (state.banner) { const c = el("div", "callout red"); const d = el("div"); d.append(el("b", null, state.banner.title + " "), document.createTextNode(state.banner.text)); c.append(ic("alert"), d); box.append(c); }
   }
 
+  function goView(v) { location.hash = v; }
+  let pageSig = "";
   function render() {
     const doc = state.days[state.selected];
+    const v = state.view;
+    const isDay = v.type === "day";
+    $("view-day").hidden = !isDay;
+    $("view-page").hidden = isDay;
+    for (const id of ["prev", "next"]) $(id).hidden = !(isDay || v.type === "class");
     $("title").textContent = longDate(state.selected);
-    $("crumb").textContent = shortDay(state.selected);
+    $("crumb").textContent = isDay ? shortDay(state.selected) : v.type === "class" ? ((BY_KEY[v.key] || {}).name || "Class") : v.type === "reminders" ? "Reminders" : "Notes";
     document.title = "Synced@VCS";
     const stamp = doc && doc.updatedAt ? "Synced " + new Date(doc.updatedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "";
     $("top-stamp").textContent = stamp;
-    $("today").hidden = state.selected === onOrBeforeSchoolDay(state.today);
-    renderProps(doc); renderSide(doc); renderStatus(); renderLists(doc);
+    $("today").hidden = !(isDay || v.type === "class") || state.selected === onOrBeforeSchoolDay(state.today);
+    renderSide(doc);
+    if (isDay) { pageSig = ""; renderProps(doc); renderStatus(); renderLists(doc); }
+    else renderPage();
     updateBadge();
+  }
+
+  // ---------- page views ----------
+  const pageHead = (iconName, title, color) => {
+    const box = document.createDocumentFragment();
+    const pi = el("div", "page-icon"); pi.innerHTML = icon(iconName); if (color) pi.style.color = `var(--t-${color})`;
+    box.append(pi, el("h1", null, title));
+    return box;
+  };
+  function renderPage() {
+    const v = state.view, box = $("view-page");
+    if (v.type === "reminders") return renderReminders(box);
+    if (v.type === "notes") return renderNotes(box);
+    if (v.type === "class") { pageSig = ""; return renderClass(box, v.key); }
+  }
+
+  // Reminders: your own to-dos, kept in the "reminders" collection.
+  const relDue = (due, from) => {
+    if (!due) return null;
+    const n = daysBetween(from, due);
+    if (n < 0) return ["Overdue · " + shortDay(due), "red"];
+    if (n === 0) return ["Today", "gray"];
+    if (n === 1) return ["Tomorrow", "gray"];
+    return [shortDay(due), "gray"];
+  };
+  const sortRem = (a, b) => (a.due || "9999").localeCompare(b.due || "9999") || String(a.createdAt).localeCompare(String(b.createdAt));
+  function openReminders(date) { const lim = nextSchoolDay(date); return state.reminders.filter((r) => !r.done && r.due && r.due <= lim).sort(sortRem); }
+  function reminderRow(r, from) {
+    const row = el("div", "todo rem" + (r.done ? " done" : ""));
+    const b = el("button", "cb"); b.type = "button"; b.setAttribute("role", "checkbox");
+    b.setAttribute("aria-checked", r.done ? "true" : "false"); b.setAttribute("aria-label", (r.done ? "Mark not done: " : "Mark done: ") + r.text);
+    b.append(ic("check")); b.addEventListener("click", () => saveReminder(r.id, { done: !r.done }));
+    const body = el("div"), line = el("div", "line");
+    line.append(el("span", "ttl", r.text));
+    const end = el("span", "row-end");
+    if (state.view.type !== "reminders") end.append(tag("Reminder", "gray"));
+    const d = relDue(r.due, from || state.today); if (d) end.append(tag(d[0], r.done ? "gray" : d[1]));
+    if (state.view.type === "reminders") { const x = el("button", "del"); x.type = "button"; x.setAttribute("aria-label", "Delete reminder: " + r.text); x.append(ic("trash")); x.addEventListener("click", () => deleteReminder(r.id)); end.append(x); }
+    line.append(end); body.append(line); row.append(b, body);
+    return row;
+  }
+  function renderReminders(box) {
+    if (pageSig !== "reminders") {
+      pageSig = "reminders"; box.replaceChildren();
+      box.append(pageHead("bell", "Reminders"));
+      const form = el("form", "addrow"); form.id = "rem-form";
+      const t = el("input", "field text"); t.id = "rem-text"; t.placeholder = "Add a reminder…"; t.autocomplete = "off"; t.setAttribute("aria-label", "Reminder");
+      const d = el("input", "field"); d.type = "date"; d.id = "rem-due"; d.setAttribute("aria-label", "Due date (optional)");
+      const go = el("button", "tbtn solid"); go.type = "submit"; go.append(ic("plus"), el("span", null, "Add"));
+      form.append(t, d, go);
+      form.addEventListener("submit", (e) => { e.preventDefault(); const text = t.value.trim(); if (!text) return; addReminder(text, d.value || null); t.value = ""; d.value = ""; t.focus(); });
+      box.append(form, el("div", null)); box.lastChild.id = "rem-list";
+    }
+    const list = $("rem-list"); list.replaceChildren();
+    const open = state.reminders.filter((r) => !r.done).sort(sortRem), done = state.reminders.filter((r) => r.done).sort(sortRem);
+    if (!open.length) list.append(el("div", "empty", done.length ? "All done." : "No reminders yet. Add one above. Ones due tomorrow or earlier also show under Due tomorrow."));
+    for (const r of open) list.append(reminderRow(r, state.today));
+    if (done.length) {
+      const det = el("details", "done-list"); const sm = el("summary"); sm.append(ic("chevR"), el("span", null, `Done (${done.length})`)); det.append(sm);
+      for (const r of done) det.append(reminderRow(r, state.today));
+      list.append(det);
+    }
+  }
+  async function addReminder(text, due) {
+    const data = { text: text.slice(0, 300), due, done: false, createdAt: new Date().toISOString() };
+    if (!db) { state.reminders.push({ id: "local-" + Date.now(), ...data }); return render(); }
+    try { await db.collection("reminders").add(data); } catch (e) {}
+  }
+  async function saveReminder(id, patch) {
+    const r = state.reminders.find((x) => x.id === id); if (r) Object.assign(r, patch); render();
+    if (db && !id.startsWith("local-")) { try { await db.doc("reminders/" + id).update(patch); } catch (e) {} }
+  }
+  async function deleteReminder(id) {
+    state.reminders = state.reminders.filter((x) => x.id !== id); render();
+    if (db && !id.startsWith("local-")) { try { await db.doc("reminders/" + id).delete(); } catch (e) {} }
+  }
+
+  // Notes: free-form pages, kept in the "notes" collection. Typing saves after a short pause.
+  const noteTimers = {};
+  const grow = (ta) => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+  function renderNotes(box) {
+    const sig = "notes:" + state.notes.map((n) => n.id).join(",");
+    if (pageSig === sig) return;
+    if (pageSig.startsWith("notes:") && box.contains(document.activeElement) && document.activeElement.tagName !== "BUTTON") return;
+    pageSig = sig; box.replaceChildren();
+    box.append(pageHead("note", "Notes"));
+    const add = el("button", "tbtn solid"); add.type = "button"; add.append(ic("plus"), el("span", null, "New note"));
+    add.addEventListener("click", addNote);
+    const bar = el("div", "addrow"); bar.style.border = "0"; bar.style.padding = "0"; bar.append(add); box.append(bar);
+    if (!state.notes.length) box.append(el("div", "empty", "No notes yet. Notes save on their own as you type."));
+    for (const n of state.notes) {
+      const wrap = el("div", "note"); wrap.dataset.id = n.id;
+      const t = el("input", "field nt"); t.value = n.title || ""; t.placeholder = "Untitled"; t.setAttribute("aria-label", "Note title");
+      const b = el("textarea", "field nb"); b.value = n.body || ""; b.placeholder = "Write something…"; b.setAttribute("aria-label", "Note text");
+      const meta = el("div", "meta");
+      const when = el("span", null, n.updatedAt ? "Edited " + new Date(n.updatedAt).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
+      const x = el("button", "del"); x.type = "button"; x.setAttribute("aria-label", "Delete note " + (n.title || "Untitled")); x.append(ic("trash"));
+      x.addEventListener("click", () => deleteNote(n.id));
+      meta.append(when, x);
+      const save = () => {
+        clearTimeout(noteTimers[n.id]);
+        noteTimers[n.id] = setTimeout(async () => {
+          const patch = { title: t.value.slice(0, 200), body: b.value.slice(0, 20000), updatedAt: new Date().toISOString() };
+          Object.assign(n, patch); when.textContent = "Saved";
+          if (db && !n.id.startsWith("local-")) { try { await db.doc("notes/" + n.id).update(patch); } catch (e) { when.textContent = "Couldn't save"; } }
+        }, 600);
+      };
+      t.addEventListener("input", save); b.addEventListener("input", () => { grow(b); save(); });
+      wrap.append(t, b, meta); box.append(wrap);
+      requestAnimationFrame(() => grow(b));
+    }
+  }
+  async function addNote() {
+    const now = new Date().toISOString(), data = { title: "", body: "", createdAt: now, updatedAt: now };
+    let id = "local-" + Date.now();
+    if (db) { try { const ref = db.collection("notes").doc(); id = ref.id; await ref.set(data); } catch (e) {} }
+    if (!state.notes.some((n) => n.id === id)) state.notes.unshift({ id, ...data });
+    pageSig = ""; render();
+    const first = document.querySelector('.note[data-id="' + id + '"] .nt'); if (first) first.focus();
+  }
+  async function deleteNote(id) {
+    state.notes = state.notes.filter((n) => n.id !== id); pageSig = ""; render();
+    if (db && !id.startsWith("local-")) { try { await db.doc("notes/" + id).delete(); } catch (e) {} }
+  }
+
+  // Class page: this class's homework, the next few days, recent lessons and the lesson plan link.
+  function meetingsAfter(date, day, n) {
+    const out = []; let x = date, guard = 0;
+    while (out.length < n && guard++ < 40) { x = nextSchoolDay(x); if (dayTypeFor(x) === day) out.push(x); }
+    return out;
+  }
+  function renderClass(box, key) {
+    box.replaceChildren();
+    const c = BY_KEY[key];
+    if (!c) { box.append(pageHead("book", "Class not found"), el("div", "empty", "This class isn't in your synced data yet.")); return; }
+    const docs = Object.values(state.days).sort((a, b) => b.date.localeCompare(a.date));
+    const doc = state.days[state.selected] || docs.find((d) => d.date <= state.selected) || docs[0];
+    const rec = doc && (doc.classes || []).find((x) => x.key === key);
+    const date = state.selected;
+    box.append(pageHead("book", c.name, c.color));
+
+    const props = el("div", "props");
+    const row = (ico, k, build) => { const r = el("div", "prop"); const kk = el("div", "k"); kk.append(ic(ico), el("span", null, k)); const v = el("div", "v"); build(v); r.append(kk, v); props.append(r); };
+    const meets = meetingsAfter(date, c.day, 3);
+    const meetsToday = dayTypeFor(date) === c.day;
+    row("letter", "Day", (v) => { v.append(tag(c.day + " day", "gray"), tag(c.short, c.color)); });
+    if (c.teacher) row("list", "Teacher", (v) => v.append(el("span", null, c.teacher)));
+    row("cal", "Next class", (v) => v.append(el("span", null, meets[0] ? shortDay(meets[0]) : "Not known yet")));
+    row("ext", "Lesson plan", (v) => {
+      if (rec && rec.url && rec.url.startsWith("https://")) { const a = el("a", null, (rec.lessonTitle || "Latest lesson") + " in Learn@VCS"); a.href = rec.url; a.target = "_blank"; a.rel = "noopener"; v.append(a); }
+      if (c.courseId) { const a2 = el("a", null, "All lesson plans"); a2.href = `${SITE}/course/view.php?id=${c.courseId}&section=2`; a2.target = "_blank"; a2.rel = "noopener"; a2.style.color = "var(--fg-2)"; v.append(a2); }
+    });
+    box.append(props, el("hr", "divider"));
+
+    // Homework
+    const h1 = el("h2", null, "Homework"); h1.append(el("span", "sub", rec && rec.classDate ? (meetsToday && rec.classDate === date ? "assigned today" : "from " + (rec.lessonTitle || shortDay(rec.classDate))) : ""));
+    box.append(h1);
+    box.append(rec ? todoBlock({ ...c, ...rec, key }, date, meetsToday ? "today" : "tomorrow") : el("div", "empty", "Nothing synced for this class yet."));
+
+    // Next few days
+    const h2 = el("h2", null, "Next few days"); h2.append(el("span", "sub", "Due dates, quizzes and tests for this class")); box.append(h2);
+    const items = {};
+    const put = (d, it) => { (items[d] = items[d] || []).push(it); };
+    const hasWork = rec && (rec.status === "ok" || rec.status === "no_section") && !rec.noHomework && (rec.homework || []).length;
+    if (hasWork && meets[0]) put(meets[0], { label: rec.title || rec.homework[0], kind: ["Homework due", "gray"], done: state.checks.has(hwId(rec)) });
+    const ups = doc ? (doc.upcoming || []).filter((u) => u.classKey === key) : [];
+    const horizon = meets[meets.length - 1] || addDays(date, 10);
+    const later = [];
+    for (const u of ups) {
+      const k = KIND[u.kind] || KIND.due, it = { label: u.title, kind: k, done: state.checks.has(upId(u)) };
+      if (u.date && u.date >= date && u.date <= horizon) put(u.date, it); else if (!u.date || u.date > horizon) later.push({ ...it, when: u.date ? shortDay(u.date) : u.when });
+    }
+    const dates = [...new Set([...meets, ...Object.keys(items)])].filter((d) => d >= date).sort();
+    const tl = el("div", "tl");
+    for (const d of dates) {
+      const r = el("div", "tl-row");
+      const dc = el("div", "tl-date"); dc.append(el("b", null, shortDay(d)));
+      const n = daysBetween(state.today, d); dc.append(el("span", null, n === 0 ? "today" : n === 1 ? "tomorrow" : n > 1 ? `in ${n} days` : ""));
+      if (meets.includes(d)) dc.append(tag("Class", c.color));
+      const ic2 = el("div", "tl-items");
+      for (const it of items[d] || []) { const li = el("div", "tl-item"); li.append(tag(it.kind[0], it.kind[1])); const sp = el("span", null, it.label); if (it.done) { sp.style.textDecoration = "line-through"; sp.style.color = "var(--fg-3)"; } li.append(sp); ic2.append(li); }
+      if (!(items[d] || []).length) ic2.append(el("span", "tl-none", meets.includes(d) ? "Nothing posted for this class yet." : ""));
+      r.append(dc, ic2); tl.append(r);
+    }
+    for (const it of later) {
+      const r = el("div", "tl-row"); const dc = el("div", "tl-date"); dc.append(el("b", null, it.when || "Later"));
+      const ic2 = el("div", "tl-items"); const li = el("div", "tl-item"); li.append(tag(it.kind[0], it.kind[1]), el("span", null, it.label)); ic2.append(li);
+      r.append(dc, ic2); tl.append(r);
+    }
+    box.append(tl);
+
+    // Recent lessons
+    const h3 = el("h2", null, "Recent lessons"); h3.append(el("span", "sub", "Opens the lesson plan in Learn@VCS")); box.append(h3);
+    const seen = new Set(), lessons = el("div", "lessons");
+    for (const d of docs) {
+      const x = (d.classes || []).find((y) => y.key === key);
+      if (!x || !x.url || seen.has(x.url) || !x.url.startsWith("https://")) continue;
+      seen.add(x.url);
+      const a = el("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+      const hw = (x.status === "ok" || x.status === "no_section") && !x.noHomework ? (x.title || (x.homework || [])[0] || "Homework") : "No homework";
+      a.append(el("span", "lt", x.lessonTitle || shortDay(x.classDate || d.date)), el("span", "lh", hw), ic("ext"));
+      lessons.append(a);
+      if (seen.size >= 6) break;
+    }
+    if (!seen.size) lessons.append(el("div", "empty", "No lessons synced yet."));
+    box.append(lessons);
   }
 
   // ---------- checks (kept in the artifact's database) ----------
@@ -576,7 +864,7 @@ tr.done .nm { text-decoration: line-through; }
   function updateBadge() {
     if (!desktop?.app?.dock) return;
     const doc = state.days[onOrBeforeSchoolDay(state.today)];
-    const n = doc ? openTonight(doc).length : 0;
+    const n = (doc ? openTonight(doc).length : 0) + openReminders(onOrBeforeSchoolDay(state.today)).length;
     desktop.app.dock.setBadge(n ? String(n) : "").catch(() => {});
   }
 
@@ -587,6 +875,7 @@ tr.done .nm { text-decoration: line-through; }
   $("prev").addEventListener("click", () => { state.selected = prevSchoolDay(state.selected); render(); });
   $("next").addEventListener("click", () => { state.selected = nextSchoolDay(state.selected); render(); });
   $("today").addEventListener("click", () => { state.selected = onOrBeforeSchoolDay(state.today); render(); });
+  window.addEventListener("hashchange", () => { state.view = parseHash(); pageSig = ""; render(); $("scroll").scrollTop = 0; });
   render();
 
   const loadTimer = setTimeout(() => { if (!state.loaded) { state.loaded = true; render(); } }, 10000);
@@ -607,6 +896,14 @@ tr.done .nm { text-decoration: line-through; }
       }
       render();
     }, () => { clearTimeout(loadTimer); state.loaded = true; render(); });
+    db.collection("reminders").onSnapshot((snap) => {
+      state.reminders = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })).filter((r) => r.text);
+      render();
+    }, () => {});
+    db.collection("notes").onSnapshot((snap) => {
+      state.notes = snap.docs.map((d) => ({ id: d.id, ...(d.data() || {}) })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      render();
+    }, () => {});
     db.collection("checks").onSnapshot((snap) => {
       const s = new Set(); for (const d of snap.docs) { const v = d.data(); if (v && v.done) s.add(d.id); }
       state.checks = s; render();
