@@ -1,0 +1,42 @@
+{
+  "site": "https://learn.vcs.net",
+  "artifactUrl": "PASTE YOUR SYNCED@VCS ARTIFACT LINK HERE",
+  "classes": [
+    {
+      "key": "math",
+      "day": "A",
+      "name": "AP Calculus AB",
+      "short": "AP Calc",
+      "teacher": "Your teacher",
+      "courseId": 0,
+      "color": "blue"
+    },
+    {
+      "key": "cs",
+      "day": "A",
+      "name": "AP Computer Science A",
+      "short": "AP CSA",
+      "teacher": "Your teacher",
+      "courseId": 0,
+      "color": "purple"
+    },
+    {
+      "key": "hist",
+      "day": "B",
+      "name": "AP US History",
+      "short": "APUSH",
+      "teacher": "Your teacher",
+      "courseId": 0,
+      "color": "orange"
+    },
+    {
+      "key": "eng",
+      "day": "B",
+      "name": "AP English Language & Composition",
+      "short": "AP Lang",
+      "teacher": "Your teacher",
+      "courseId": 0,
+      "color": "yellow"
+    }
+  ]
+}

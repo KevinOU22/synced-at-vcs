@@ -1,0 +1,616 @@
+<title>Synced@VCS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<style>
+/* Layout: a Notion-style workspace. Sidebar of sections on the left; one document page per school day on the right
+   (title, properties, to-do blocks for Due tomorrow and From today's classes, and a table for Coming up). */
+:root, :root[data-theme] {
+  --bg: #ffffff;
+  --side: #f7f7f5;
+  --fg: #37352f;
+  --fg-2: #787774;
+  --fg-3: #73716c;
+  --line: rgba(55, 53, 47, .09);
+  --line-2: rgba(55, 53, 47, .16);
+  --hover: rgba(55, 53, 47, .06);
+  --press: rgba(55, 53, 47, .1);
+  --blue: #1f72c9;
+  --blue-soft: rgba(35, 131, 226, .14);
+  --callout: #f1f1ef;
+  --t-gray-bg: #ebeced;   --t-gray: #5a5955;
+  --t-brown-bg: #f4eeee;  --t-brown: #7a5a48;
+  --t-orange-bg: #fbecdd; --t-orange: #b0560f;
+  --t-yellow-bg: #fbf3db; --t-yellow: #8a6a10;
+  --t-green-bg: #edf3ec;  --t-green: #3a7a52;
+  --t-blue-bg: #e7f3f8;   --t-blue: #2a6f97;
+  --t-purple-bg: #f6f3f9; --t-purple: #7b52a8;
+  --t-pink-bg: #faf1f5;   --t-pink: #a8457a;
+  --t-red-bg: #fdebec;    --t-red: #c4392e;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+/* Light or dark follows the Mac (prefers-color-scheme), not a theme picked inside Claude. */
+@media (prefers-color-scheme: dark) {
+  :root, :root[data-theme] {
+    --bg: #191919; --side: #202020; --fg: rgba(255,255,255,.86); --fg-2: rgba(255,255,255,.62); --fg-3: rgba(255,255,255,.5);
+    --line: rgba(255,255,255,.094); --line-2: rgba(255,255,255,.16); --hover: rgba(255,255,255,.055); --press: rgba(255,255,255,.09);
+    --blue: #2a70bd; --blue-soft: rgba(59,146,230,.22); --callout: #252525;
+    --t-gray-bg: #373737;   --t-gray: rgba(255,255,255,.75);
+    --t-brown-bg: #4a3328;  --t-brown: #e0b9a2;
+    --t-orange-bg: #5c3b23; --t-orange: #ffb27a;
+    --t-yellow-bg: #564328; --t-yellow: #f0cf72;
+    --t-green-bg: #2b4a37;  --t-green: #8fd1a6;
+    --t-blue-bg: #1f3d55;   --t-blue: #8cc6ef;
+    --t-purple-bg: #3f2e55; --t-purple: #c9a8ef;
+    --t-pink-bg: #4e2c3c;   --t-pink: #f2a7c9;
+    --t-red-bg: #522e2a;    --t-red: #ff9a90;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--blue-soft); }
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 4px; }
+svg.i { width: 16px; height: 16px; flex: 0 0 auto; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.main, .side { min-height: 0; }
+
+/* ---------- sidebar ---------- */
+.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px 6px 10px; padding-left: max(6px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+.ws { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 6px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+.ws .logo { width: 22px; height: 22px; border-radius: 5px; background: var(--fg); color: var(--bg); display: grid; place-items: center; }
+.ws .logo svg { width: 14px; height: 14px; stroke-width: 2.2; }
+.nav-h { font-size: 12px; font-weight: 500; color: var(--fg-3); padding: 14px 10px 4px; }
+.nav a, .nav button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 10px; min-height: 30px; border-radius: 6px; font-size: 14px; color: var(--fg-2); text-decoration: none; text-align: left; }
+.nav a:hover, .nav button:hover { background: var(--hover); }
+.nav a.on { background: var(--press); color: var(--fg); font-weight: 500; }
+.nav .count { margin-left: auto; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.nav .dot { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; margin: 0 4px; background: currentColor; }
+.nav a:hover .dot { opacity: 1; }
+.side-foot { margin-top: auto; padding: 10px 10px 2px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--fg-3); }
+.install { color: var(--fg-2); display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: 0 -4px; border-radius: 6px; font-size: 14px; color: var(--fg-2); }
+.install:hover { background: var(--hover); }
+
+/* ---------- top bar ---------- */
+.main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.top { height: 45px; flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); font-size: 14px; }
+.crumbs { display: flex; align-items: center; gap: 2px; min-width: 0; color: var(--fg-2); }
+.crumbs span { padding: 2px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumbs .cur { color: var(--fg); }
+.crumbs .sep { color: var(--fg-3); padding: 0; }
+.top .spacer { flex: 1; }
+.top .muted { color: var(--fg-3); font-size: 13px; white-space: nowrap; margin-right: 6px; }
+.tbtn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border-radius: 6px; color: var(--fg-2); white-space: nowrap; }
+.tbtn:hover { background: var(--hover); color: var(--fg); }
+.tbtn.icon { width: 28px; padding: 0; justify-content: center; }
+.tbtn.primary { background: var(--blue); color: #fff; padding: 0 12px; font-weight: 500; }
+.tbtn.primary:hover { background: var(--blue); filter: brightness(1.08); color: #fff; }
+.tbtn[disabled] { opacity: .55; cursor: progress; }
+.tbtn.busy svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Installed Mac app: the window's 28px drag strip (with the traffic lights) sits above the content,
+   so nothing clickable lives inside it. */
+html.app .shell { padding-top: 28px; height: 100vh; height: 100dvh; box-sizing: border-box; }
+html.app .side { padding-top: 0; }
+
+/* ---------- document ---------- */
+.scroll { flex: 1; overflow-y: auto; }
+.doc { max-width: 900px; margin: 0 auto; padding-block: 56px 120px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1100px) { .doc { padding-left: 96px; padding-right: 96px; } }
+.page-icon { width: 72px; height: 72px; color: var(--fg-2); margin: 0 0 10px -4px; }
+.page-icon svg { width: 72px; height: 72px; stroke-width: 1.4; }
+h1 { font-size: 40px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; }
+.props { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
+.prop { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; min-height: 34px; font-size: 14px; }
+.prop .k { display: flex; align-items: center; gap: 6px; color: var(--fg-2); }
+.prop .v { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 4px; }
+.divider { border: 0; border-top: 1px solid var(--line); margin: 6px 0 22px; }
+
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 3px; font-size: 12px; line-height: 1; white-space: nowrap; font-weight: 500; }
+.c-gray { background: var(--t-gray-bg); color: var(--t-gray); }
+.c-brown { background: var(--t-brown-bg); color: var(--t-brown); }
+.c-orange { background: var(--t-orange-bg); color: var(--t-orange); }
+.c-yellow { background: var(--t-yellow-bg); color: var(--t-yellow); }
+.c-green { background: var(--t-green-bg); color: var(--t-green); }
+.c-blue { background: var(--t-blue-bg); color: var(--t-blue); }
+.c-purple { background: var(--t-purple-bg); color: var(--t-purple); }
+.c-pink { background: var(--t-pink-bg); color: var(--t-pink); }
+.c-red { background: var(--t-red-bg); color: var(--t-red); }
+
+h2 { font-size: 24px; line-height: 1.3; font-weight: 600; margin: 34px 0 2px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; scroll-margin-top: 20px; }
+h2 .sub { font-size: 14px; font-weight: 400; color: var(--fg-2); }
+.lead { color: var(--fg-2); font-size: 14px; margin: 0 0 8px; }
+
+.callout { display: flex; gap: 10px; align-items: flex-start; background: var(--callout); border-radius: 6px; padding: 14px 16px; margin: 8px 0 14px; font-size: 15px; }
+.callout svg { margin-top: 3px; }
+.callout.red { background: var(--t-red-bg); }
+.callout.red svg { color: var(--t-red); }
+.callout.blue { background: var(--t-blue-bg); }
+.callout.blue svg { color: var(--t-blue); }
+.callout b { font-weight: 600; }
+
+.todo { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 3px 2px; border-radius: 4px; }
+.todo + .todo { margin-top: 4px; }
+.cb { width: 16px; height: 16px; margin: 4px 0 0 4px; padding: 0; box-sizing: border-box; border: 1.5px solid var(--fg); border-radius: 3px; display: grid; place-items: center; overflow: hidden; transition: background .12s; }
+.cb:hover { background: var(--hover); }
+.cb svg, .cb svg.i { display: block; width: 11px; height: 11px; stroke: #fff; stroke-width: 2.4; opacity: 0; }
+.todo.done .cb { background: var(--blue); border-color: var(--blue); }
+.todo.done .cb svg { opacity: 1; }
+.todo.done .ttl { color: var(--fg-3); text-decoration: line-through; text-decoration-color: var(--fg-3); }
+.todo.done .sum { color: var(--fg-3); }
+.todo.quiet .ttl { color: var(--fg-2); font-weight: 400; }
+.nocb { width: 16px; height: 16px; margin: 4px 0 0 4px; display: grid; place-items: center; color: var(--fg-3); }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 24px; }
+.ttl { font-weight: 500; overflow-wrap: anywhere; }
+.sum { color: var(--fg-2); font-size: 15px; overflow-wrap: anywhere; }
+.note { color: var(--t-orange); font-size: 13px; }
+.lp { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; color: var(--fg-3); text-decoration: none; padding: 0 4px; border-radius: 4px; }
+.lp svg { width: 12px; height: 12px; }
+.lp:hover { background: var(--hover); color: var(--fg-2); }
+
+details.tg { margin: 2px 0 0 -4px; }
+details.tg > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px 1px 2px; border-radius: 4px; font-size: 14px; color: var(--fg-2); cursor: pointer; }
+details.tg > summary::-webkit-details-marker { display: none; }
+details.tg > summary:hover { background: var(--hover); }
+details.tg > summary svg { transition: transform .15s ease-out; }
+details.tg[open] > summary svg { transform: rotate(90deg); }
+.tg-body { margin: 4px 0 6px 22px; padding-left: 0; font-size: 15px; }
+.tg-body ul { margin: 0 0 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+.tg-body li { overflow-wrap: anywhere; }
+.tg-body li.sub { list-style: none; margin-left: -20px; font-weight: 600; margin-top: 4px; }
+.tg-body .open { font-size: 14px; color: var(--fg-2); display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Coming up table ---------- */
+.tbl-wrap { overflow-x: auto; margin-top: 6px; border-top: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+th { text-align: left; font-weight: 400; color: var(--fg-2); padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:not(:last-child), td:not(:last-child) { border-right: 1px solid var(--line); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:hover td { background: var(--hover); }
+td.d { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.d .rel { color: var(--fg-3); margin-left: 6px; }
+td.d .rel.soon { color: var(--t-red); }
+td.chk { width: 34px; }
+td.chk .cb { margin: 2px 0 0 1px; }
+tr.done td:not(.chk) { color: var(--fg-3); }
+tr.done .nm { text-decoration: line-through; }
+.th-in { display: inline-flex; align-items: center; gap: 6px; }
+
+.empty { color: var(--fg-3); font-size: 15px; padding: 6px 2px; }
+.foot { margin-top: 48px; font-size: 13px; color: var(--fg-3); }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .side { display: none; }
+  h1 { font-size: 32px; }
+  .prop { grid-template-columns: 120px minmax(0, 1fr); }
+  .top .muted { display: none; }
+  .crumbs > span:not(.cur) { display: none; }
+  .doc { padding-block: 28px 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .tbtn.busy svg { animation: none; } details.tg > summary svg, .cb { transition: none; } }
+</style>
+
+<div class="shell">
+  <aside class="side" aria-label="Sections">
+    <div class="ws"><span class="logo" id="ws-logo"></span><span>Synced@VCS</span></div>
+    <nav class="nav" id="nav-main"></nav>
+    <div class="nav-h">A day</div>
+    <nav class="nav" id="nav-a"></nav>
+    <div class="nav-h">B day</div>
+    <nav class="nav" id="nav-b"></nav>
+    <div class="side-foot">
+      <button class="install" id="install" type="button" hidden></button>
+      <span id="side-stamp">Syncs with Learn@VCS every hour, 3 to 9 PM on school days</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumbs"><span>Synced@VCS</span><span class="sep">/</span><span class="cur" id="crumb"></span></div>
+      <button class="tbtn icon" id="prev" type="button" aria-label="Previous school day"></button>
+      <button class="tbtn icon" id="next" type="button" aria-label="Next school day"></button>
+      <button class="tbtn" id="today" type="button">Today</button>
+      <span class="spacer"></span>
+      <button class="tbtn" id="install-top" type="button" hidden></button>
+      <span class="muted" id="top-stamp"></span>
+    </header>
+    <div class="scroll" id="scroll">
+      <article class="doc">
+        <div class="page-icon" id="page-icon"></div>
+        <h1 id="title">Loading…</h1>
+        <div class="props" id="props"></div>
+        <hr class="divider">
+        <div id="status"></div>
+        <section>
+          <h2 id="tonight">Due tomorrow <span class="sub" id="tonight-sub"></span></h2>
+          <p class="lead" id="tonight-lead"></p>
+          <div id="tonight-list"></div>
+        </section>
+        <section>
+          <h2 id="today-classes">From today's classes <span class="sub" id="today-sub"></span></h2>
+          <p class="lead" id="today-lead"></p>
+          <div id="today-list"></div>
+        </section>
+        <section>
+          <h2 id="coming">Coming up <span class="sub">Quizzes, tests, projects and due dates</span></h2>
+          <div id="coming-list"></div>
+        </section>
+        <p class="foot">Only the Homework section of each class's Lesson Plans &amp; Homework page counts as homework. Coming up also picks up dates mentioned elsewhere in the lesson. Synced@VCS checks Learn@VCS every hour from 3 to 9 PM on school days.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- icons (one stroke family) ----------
+  const ICONS = {
+    sync: '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    letter: '<path d="M6 19 11 5h2l5 14"/><path d="M8 14h8"/>',
+    arrowR: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    chevL: '<path d="m15 6-6 6 6 6"/>',
+    chevR: '<path d="m9 6 6 6-6 6"/>',
+    check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
+    dash: '<path d="M7 12h10"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    alert: '<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4.5M12 17h.01"/>',
+    ext: '<path d="M14 5h5v5"/><path d="M19 5 11 13"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 18V8a1.5 1.5 0 0 1 1.5-1.5H10"/>',
+    download: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    hash: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+  };
+  const icon = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+  // ---------- classes ----------
+  // Classes come from the synced data (the sync copies them from config.json), so the page holds no class list.
+  const PALETTE = ["blue", "purple", "pink", "orange", "green", "brown", "yellow", "red", "gray"];
+  let CLASSES = [], BY_KEY = {};
+  function setClasses(days) {
+    const latest = Object.values(days).sort((a, b) => b.date.localeCompare(a.date))[0];
+    const list = latest ? (latest.classes || []) : [];
+    CLASSES = list.map((c, i) => ({ key: c.key, day: c.day, name: c.name, teacher: c.teacher, courseId: c.courseId,
+      short: c.short || c.name, color: PALETTE.includes(c.color) ? c.color : PALETTE[i % PALETTE.length] }));
+    BY_KEY = Object.fromEntries(CLASSES.map((c) => [c.key, c]));
+  }
+  // Hues belong to classes. Only tests get a color of their own (red); every other label is gray.
+  const KIND = { test: ["Test", "red"], quiz: ["Quiz", "gray"], project: ["Project", "gray"], due: ["Due", "gray"] };
+  const SITE = "https://learn.vcs.net";
+
+  // ---------- dates (same parsing as scripts/extract.js) ----------
+  const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const toDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const fromDate = (d) => iso(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return fromDate(d); };
+  const isWeekend = (s) => { const w = toDate(s).getDay(); return w === 0 || w === 6; };
+  const nextSchoolDay = (s) => { let x = addDays(s, 1); while (isWeekend(x)) x = addDays(x, 1); return x; };
+  const prevSchoolDay = (s) => { let x = addDays(s, -1); while (isWeekend(x)) x = addDays(x, -1); return x; };
+  const onOrBeforeSchoolDay = (s) => (isWeekend(s) ? prevSchoolDay(s) : s);
+  const todayIso = () => fromDate(new Date());
+  const schoolStartYear = (s) => { const [y, m] = s.split("-").map(Number); return m >= 8 ? y : y - 1; };
+  const fmt = (s, o) => toDate(s).toLocaleDateString(undefined, o);
+  const longDate = (s) => fmt(s, { weekday: "long", month: "long", day: "numeric" });
+  const shortDay = (s) => fmt(s, { weekday: "short", month: "short", day: "numeric" });
+  const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
+
+  // ---------- state ----------
+  const state = { today: todayIso(), selected: onOrBeforeSchoolDay(todayIso()), days: {}, checks: new Set(), loaded: false, busy: false, progress: "", banner: null };
+  let db = null, desktop = null;
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const ic = (name, cls) => { const t = document.createElement("template"); t.innerHTML = icon(name, cls); return t.content.firstChild; };
+  const tag = (text, color) => el("span", "tag c-" + color, text);
+  const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "x";
+
+  // A day / B day for the selected date: from the doc, else alternate from the nearest saved day.
+  function dayTypeFor(date) {
+    const doc = state.days[date];
+    if (doc && doc.dayType) return doc.dayType;
+    const known = Object.values(state.days).filter((d) => d.dayType).sort((a, b) => Math.abs(daysBetween(a.date, date)) - Math.abs(daysBetween(b.date, date)))[0];
+    if (!known) return null;
+    let n = 0, x = known.date;
+    if (x < date) { while (x < date) { x = nextSchoolDay(x); n++; } } else { while (x > date) { x = prevSchoolDay(x); n++; } }
+    return n % 2 === 0 ? known.dayType : (known.dayType === "A" ? "B" : "A");
+  }
+  const other = (t) => (t === "A" ? "B" : t === "B" ? "A" : null);
+  const hwId = (c) => "hw-" + c.key + "-" + (((c.url || "").match(/chapterid=(\d+)/) || [])[1] || slug(c.lessonTitle));
+  const upId = (u) => "up-" + (u.classKey || "x") + "-" + slug(u.title) + "-" + (u.date || "nd");
+
+  // ---------- render ----------
+  function renderSide(doc) {
+    const nav = $("nav-main"); nav.replaceChildren();
+    const dueCount = doc ? openTonight(doc).length : 0;
+    const t = doc ? dayTypeFor(doc.date) : null;
+    const todayCount = doc && t ? (doc.classes || []).filter((c) => c.day === t && (c.status === "ok" || c.status === "no_section") && !c.noHomework && (c.homework || []).length && !state.checks.has(hwId(c))).length : 0;
+    const upCount = doc ? upcomingFor(doc).filter((u) => !state.checks.has(upId(u))).length : 0;
+    const items = [["tonight", "moon", "Due tomorrow", dueCount], ["today-classes", "sun", "From today's classes", todayCount], ["coming", "flag", "Coming up", upCount]];
+    for (const [id, ico, label, n] of items) {
+      const a = el("a"); a.href = "#" + id;
+      a.append(ic(ico), el("span", null, label));
+      if (n) a.append(el("span", "count", String(n)));
+      a.addEventListener("click", (e) => { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); });
+      nav.append(a);
+    }
+    for (const day of ["A", "B"]) {
+      const box = $("nav-" + day.toLowerCase()); box.replaceChildren();
+      for (const c of CLASSES.filter((x) => x.day === day)) {
+        const rec = doc && (doc.classes || []).find((x) => x.key === c.key);
+        const a = el("a");
+        a.href = rec && rec.url && rec.url.startsWith("https://") ? rec.url : `${SITE}/course/view.php?id=${c.courseId}&section=2`;
+        a.target = "_blank"; a.rel = "noopener";
+        a.title = "Open " + c.name + " lesson plans on Learn@VCS";
+        const dot = el("span", "dot"); dot.style.color = `var(--t-${c.color})`;
+        a.append(dot, el("span", null, c.name));
+        box.append(a);
+      }
+    }
+  }
+
+  function renderProps(doc) {
+    const box = $("props"); box.replaceChildren();
+    const t = dayTypeFor(state.selected);
+    const next = nextSchoolDay(state.selected);
+    const row = (ico, k, build) => { const r = el("div", "prop"); const kk = el("div", "k"); kk.append(ic(ico), el("span", null, k)); const v = el("div", "v"); build(v); r.append(kk, v); box.append(r); };
+    row("letter", "Day", (v) => { if (t) v.append(tag(t + " day", "gray")); else v.append(el("span", "lead", "Not known yet")); if (doc && !doc.dayType && t) v.append(el("span", "lead", "estimated")); });
+    row("cal", isWeekend(addDays(state.selected, 1)) ? "Next school day" : "Tomorrow", (v) => { v.append(el("span", null, shortDay(next))); const nt = other(t); if (nt) v.append(tag(nt + " day", "gray")); });
+    row("clock", "Last synced", (v) => {
+      if (doc && doc.updatedAt) {
+        const d = new Date(doc.updatedAt);
+        v.append(el("span", null, d.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })));
+        v.append(tag(doc.source === "rerun" ? "Manual" : "Auto", "gray"));
+      } else v.append(el("span", "lead", state.loaded ? "Not synced yet" : "Loading…"));
+    });
+  }
+
+  function linkify(parent, text) {
+    const re = /\(?(https:\/\/[^\s)]+)\)?/g; let last = 0, m;
+    while ((m = re.exec(text))) {
+      parent.append(document.createTextNode(text.slice(last, m.index)));
+      let label = "link";
+      try { const u = new URL(m[1]); label = /\.pdf$/i.test(u.pathname) ? decodeURIComponent(u.pathname.split("/").pop()).replace(/\.pdf$/i, "") + " (PDF)" : u.hostname.replace(/^www\./, ""); } catch (e) {}
+      const a = el("a", null, label); a.href = m[1]; a.target = "_blank"; a.rel = "noopener";
+      parent.append(a);
+      last = m.index + m[0].length;
+    }
+    parent.append(document.createTextNode(text.slice(last)));
+  }
+
+  function checkbox(id, label) {
+    const b = el("button", "cb"); b.type = "button";
+    b.setAttribute("role", "checkbox");
+    const on = state.checks.has(id);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+    b.setAttribute("aria-label", (on ? "Mark not done: " : "Mark done: ") + label);
+    b.append(ic("check"));
+    b.addEventListener("click", () => toggleCheck(id));
+    return b;
+  }
+
+  function todoBlock(c, target, mode) {
+    const meta = BY_KEY[c.key] || c;
+    const hasWork = (c.status === "ok" || c.status === "no_section") && !c.noHomework && (c.homework || []).length;
+    const id = hwId(c);
+    const row = el("div", "todo");
+    if (hasWork) { if (state.checks.has(id)) row.classList.add("done"); row.append(checkbox(id, c.title || meta.name)); }
+    else { row.classList.add("quiet"); const n = el("span", "nocb"); n.append(ic("dash")); row.append(n); }
+    const body = el("div");
+    const line = el("div", "line");
+    let title;
+    if (c.status === "error") title = "Couldn't read this class";
+    else if (c.status === "not_posted") title = "No lesson plan posted yet";
+    else if (!hasWork) title = c.title && !/^no homework$/i.test(c.title) ? c.title : "No homework";
+    else title = c.title || c.homework[0];
+    line.append(el("span", "ttl", title), tag(meta.short || meta.name, meta.color || "gray"));
+    body.append(line);
+    if (c.summary && hasWork) body.append(el("div", "sum", c.summary));
+    else if (c.summary && !hasWork && c.title && !/^no homework$/i.test(c.title)) body.append(el("div", "sum", c.summary));
+    if (c.note && (c.status === "error" || c.status === "not_posted")) body.append(el("div", "sum", c.note));
+    if (mode === "today" && c.classDate && c.classDate !== target && c.status === "ok") body.append(el("div", "note", `Today's lesson isn't posted yet. Showing ${c.lessonTitle}.`));
+    if (!hasWork && c.status === "ok" && c.url && c.url.startsWith("https://")) {
+      const a = el("a", "lp"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.title = "Open " + (c.lessonTitle || "lesson plan") + " in Learn@VCS";
+      a.append(document.createTextNode(c.lessonTitle || "Lesson plan"), ic("ext"));
+      line.append(a);
+    } else if ((c.homework && c.homework.length) || c.url) {
+      const d = el("details", "tg");
+      const s = el("summary"); s.append(ic("chevR"), el("span", null, "Full assignment" + (c.lessonTitle ? " · " + c.lessonTitle : "")));
+      d.append(s);
+      const tb = el("div", "tg-body");
+      if (c.homework && c.homework.length) {
+        const ul = el("ul");
+        for (const ln of c.homework) { const li = el("li"); if (/:\s*$/.test(ln) && ln.length < 40) li.className = "sub"; linkify(li, ln); ul.append(li); }
+        tb.append(ul);
+      }
+      if (c.url && c.url.startsWith("https://")) { const a = el("a", "open"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.append(document.createTextNode("Open lesson plan in Learn@VCS"), ic("ext")); tb.append(a); }
+      d.append(tb);
+      body.append(d);
+    }
+    row.append(body);
+    return row;
+  }
+
+  function openTonight(doc) {
+    const t = dayTypeFor(doc.date);
+    return (doc.classes || []).filter((c) => (!t || c.day !== t) && (c.status === "ok" || c.status === "no_section") && !c.noHomework && (c.homework || []).length && !state.checks.has(hwId(c)));
+  }
+  function upcomingFor(doc) {
+    return (doc.upcoming || []).filter((u) => !u.date || u.date >= doc.date).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  }
+
+  function renderLists(doc) {
+    const date = state.selected;
+    const t = dayTypeFor(date), nt = other(t);
+    const next = nextSchoolDay(date);
+    $("tonight-sub").textContent = (nt ? nt + " day · " : "") + shortDay(next);
+    $("today-sub").textContent = (t ? t + " day · " : "") + "due next class";
+    const tl = $("tonight-list"), dl = $("today-list"), cl = $("coming-list");
+    tl.replaceChildren(); dl.replaceChildren(); cl.replaceChildren();
+    $("tonight-lead").textContent = ""; $("today-lead").textContent = "";
+    if (!doc) {
+      const msg = state.loaded ? "Nothing synced for this day yet. Synced@VCS checks Learn@VCS every hour from 3 to 9 PM on school days." : "Loading…";
+      tl.append(el("div", "empty", msg)); dl.append(el("div", "empty", "—")); cl.append(el("div", "empty", "—"));
+      return;
+    }
+    const byKey = Object.fromEntries((doc.classes || []).map((c) => [c.key, c]));
+    const rows = CLASSES.map((c) => ({ ...c, ...(byKey[c.key] || { status: "not_posted", note: "Not checked yet." }), key: c.key, day: c.day }));
+    const sortWork = (a, b) => { const w = (c) => ((c.status === "ok" || c.status === "no_section") && !c.noHomework ? 0 : 1); return w(a) - w(b); };
+    const tomorrowRows = rows.filter((c) => !t || c.day !== t).sort(sortWork);
+    const todayRows = t ? rows.filter((c) => c.day === t).sort(sortWork) : [];
+    const open = openTonight(doc).length;
+    $("tonight-lead").textContent = open ? `${open} left for tonight. These are from each class's last lesson, so they're due at tomorrow's class.` : "Nothing left to do for tomorrow's classes.";
+    for (const c of tomorrowRows) tl.append(todoBlock(c, date, "tomorrow"));
+    if (!t) { $("today-lead").textContent = "The A/B day isn't known for this date, so every class is listed above."; }
+    for (const c of todayRows) dl.append(todoBlock(c, date, "today"));
+
+    const ups = upcomingFor(doc);
+    if (!ups.length) { cl.append(el("div", "empty", "No quizzes, tests or deadlines mentioned in the latest lesson plans.")); return; }
+    const wrap = el("div", "tbl-wrap"); const tb = el("table");
+    const th = el("thead"); const hr = el("tr");
+    const head = (ico, txt) => { const h = el("th"); const s = el("span", "th-in"); if (ico) s.append(ic(ico)); s.append(document.createTextNode(txt)); h.append(s); return h; };
+    const hc = el("th"); hc.setAttribute("aria-label", "Done");
+    hr.append(hc, head("cal", "Date"), head("letter", "Name"), head("list", "Class"), head("hash", "Type"));
+    th.append(hr); tb.append(th);
+    const body = el("tbody");
+    for (const u of ups) {
+      const id = upId(u), done = state.checks.has(id);
+      const tr = el("tr"); if (done) tr.className = "done";
+      const c0 = el("td", "chk"); const wrapCb = el("div", "todo" + (done ? " done" : "")); wrapCb.style.display = "block"; wrapCb.style.padding = "0"; wrapCb.append(checkbox(id, u.title)); c0.append(wrapCb);
+      const c1 = el("td", "d");
+      if (u.date) {
+        c1.append(document.createTextNode(fmt(u.date, { weekday: "short", month: "short", day: "numeric" })));
+        const n = daysBetween(date, u.date);
+        const rel = el("span", "rel" + (n <= 1 ? " soon" : ""), n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`);
+        c1.append(rel);
+      } else c1.append(document.createTextNode(u.when || "Date not given"));
+      const c2 = el("td"); c2.append(el("span", "nm", u.title));
+      const meta = BY_KEY[u.classKey];
+      const c3 = el("td"); if (meta) c3.append(tag(meta.short, meta.color));
+      const k = KIND[u.kind] || KIND.due;
+      const c4 = el("td"); c4.append(tag(k[0], k[1]));
+      tr.append(c0, c1, c2, c3, c4); body.append(tr);
+    }
+    tb.append(body); wrap.append(tb); cl.append(wrap);
+  }
+
+  function renderStatus() {
+    const box = $("status"); box.replaceChildren();
+    if (state.banner) { const c = el("div", "callout red"); const d = el("div"); d.append(el("b", null, state.banner.title + " "), document.createTextNode(state.banner.text)); c.append(ic("alert"), d); box.append(c); }
+  }
+
+  function render() {
+    const doc = state.days[state.selected];
+    $("title").textContent = longDate(state.selected);
+    $("crumb").textContent = shortDay(state.selected);
+    document.title = "Synced@VCS";
+    const stamp = doc && doc.updatedAt ? "Synced " + new Date(doc.updatedAt).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "";
+    $("top-stamp").textContent = stamp;
+    $("today").hidden = state.selected === onOrBeforeSchoolDay(state.today);
+    renderProps(doc); renderSide(doc); renderStatus(); renderLists(doc);
+    updateBadge();
+  }
+
+  // ---------- checks (kept in the artifact's database) ----------
+  async function toggleCheck(id) {
+    const on = !state.checks.has(id);
+    if (on) state.checks.add(id); else state.checks.delete(id);
+    render();
+    if (!db) return;
+    try { if (on) await db.doc("checks/" + id).set({ done: true, at: new Date().toISOString() }); else await db.doc("checks/" + id).delete(); }
+    catch (e) { if (on) state.checks.delete(id); else state.checks.add(id); render(); }
+  }
+
+  // ---------- Mac app ----------
+  function drawAppIcon() {
+    const s = 256, cv = document.createElement("canvas"); cv.width = cv.height = s;
+    const g = cv.getContext("2d");
+    const r = 58; g.fillStyle = "#191919"; g.beginPath(); g.moveTo(r, 0); g.arcTo(s, 0, s, s, r); g.arcTo(s, s, 0, s, r); g.arcTo(0, s, 0, 0, r); g.arcTo(0, 0, s, 0, r); g.fill();
+    g.strokeStyle = "#ffffff"; g.lineWidth = 17; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.arc(128, 128, 62, Math.PI * 1.05, Math.PI * 1.85); g.stroke();
+    g.beginPath(); g.arc(128, 128, 62, Math.PI * 0.05, Math.PI * 0.85); g.stroke();
+    const head = (a, dir) => { const x = 128 + 62 * Math.cos(a), y = 128 + 62 * Math.sin(a); g.beginPath(); g.moveTo(x - 22 * dir, y - 4); g.lineTo(x, y); g.lineTo(x - 4 * dir, y + 22 * dir); g.stroke(); };
+    head(Math.PI * 1.85, 1); head(Math.PI * 0.85, -1);
+    g.fillStyle = "#2383e2"; g.beginPath(); g.arc(128, 128, 18, 0, Math.PI * 2); g.fill();
+    return cv.toDataURL("image/png");
+  }
+  async function setupDesktop() {
+    desktop = await (window.claude?.use?.("desktop") ?? Promise.resolve(null)).catch(() => null);
+    if (desktop?.window) {
+      document.documentElement.classList.add("app");
+      desktop.app.dock.setIcon(drawAppIcon()).catch(() => {});
+      try {
+        const o = await desktop.window.getOptions();
+        const a = o.applied || {};
+        if (a.titleBarStyle !== "hiddenInset" || a.dragHeight !== 28) await desktop.window.setOptions({ titleBarStyle: "hiddenInset", dragHeight: 28, width: 1180, height: 820, minWidth: 720, minHeight: 520 });
+      } catch (e) {}
+      updateBadge();
+      return;
+    }
+    const st = await desktop?.install?.state?.().catch(() => "unavailable");
+    const buttons = [$("install"), $("install-top")];
+    if (st === "available") {
+      for (const b of buttons) {
+        b.hidden = false; b.replaceChildren(ic("download"), el("span", null, b.id === "install" ? "Install as Mac app" : "Install app"));
+        b.onclick = async () => {
+          const r = await desktop.install.request().catch(() => "failed");
+          const msg = r === "installed" ? "Installing…" : r === "cancelled" ? "Install app" : "Install didn't work";
+          for (const x of buttons) x.replaceChildren(ic(r === "installed" ? "check" : "download"), el("span", null, x.id === "install" && r === "cancelled" ? "Install as Mac app" : msg));
+        };
+      }
+    } else if (st === "installed") {
+      for (const b of buttons) { b.hidden = false; b.disabled = true; b.style.cursor = "default"; b.replaceChildren(ic("check"), el("span", null, "App installed")); }
+    }
+  }
+  function updateBadge() {
+    if (!desktop?.app?.dock) return;
+    const doc = state.days[onOrBeforeSchoolDay(state.today)];
+    const n = doc ? openTonight(doc).length : 0;
+    desktop.app.dock.setBadge(n ? String(n) : "").catch(() => {});
+  }
+
+  // ---------- wiring ----------
+  $("ws-logo").innerHTML = icon("sync");
+  $("page-icon").innerHTML = icon("sync");
+  $("prev").innerHTML = icon("chevL"); $("next").innerHTML = icon("chevR");
+  $("prev").addEventListener("click", () => { state.selected = prevSchoolDay(state.selected); render(); });
+  $("next").addEventListener("click", () => { state.selected = nextSchoolDay(state.selected); render(); });
+  $("today").addEventListener("click", () => { state.selected = onOrBeforeSchoolDay(state.today); render(); });
+  render();
+
+  const loadTimer = setTimeout(() => { if (!state.loaded) { state.loaded = true; render(); } }, 10000);
+  (async () => {
+    const use = (n) => (window.claude?.use?.(n) ?? Promise.resolve(null)).catch(() => null);
+    db = await use("db");
+    setupDesktop();
+    if (!db) { clearTimeout(loadTimer); state.loaded = true; render(); return; }
+    db.collection("days").onSnapshot((snap) => {
+      clearTimeout(loadTimer);
+      const next = {};
+      for (const d of snap.docs) { const v = d.data(); if (v && v.date) next[v.date] = v; }
+      state.days = next;
+      setClasses(next);
+      if (!state.loaded) {
+        state.loaded = true;
+        if (!state.days[state.selected]) { const saved = Object.keys(state.days).filter((d) => d <= state.today).sort(); if (saved.length) state.selected = saved[saved.length - 1]; }
+      }
+      render();
+    }, () => { clearTimeout(loadTimer); state.loaded = true; render(); });
+    db.collection("checks").onSnapshot((snap) => {
+      const s = new Set(); for (const d of snap.docs) { const v = d.data(); if (v && v.done) s.add(d.id); }
+      state.checks = s; render();
+    }, () => {});
+  })();
+})();
+</script>

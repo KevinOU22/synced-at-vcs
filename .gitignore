@@ -1,0 +1,9 @@
+# Your own classes and app link
+config.json
+
+# Impeccable working files (keep design.json and surfaces/)
+.impeccable/*
+!.impeccable/design.json
+!.impeccable/surfaces/
+
+.DS_Store

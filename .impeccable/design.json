@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T04:20:29+00:00",
+  "title": "Design System: Synced@VCS",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#1f72c9",
+        "tonalRamp": [
+          "#00062e",
+          "#002357",
+          "#004182",
+          "#1161b1",
+          "#3b84d7",
+          "#6aa8f2",
+          "#98cdff",
+          "#c6f3ff"
+        ]
+      },
+      "action-blue-dark": {
+        "role": "primary",
+        "displayName": "Action Blue (dark)",
+        "canonical": "#2a70bd",
+        "tonalRamp": [
+          "#00082a",
+          "#002451",
+          "#07427c",
+          "#2162a9",
+          "#4584ce",
+          "#71a8ea",
+          "#9dcdff",
+          "#caf2ff"
+        ]
+      },
+      "selection-blue": {
+        "role": "primary",
+        "displayName": "Selection Blue",
+        "canonical": "rgba(35, 131, 226, .14)",
+        "tonalRamp": [
+          "#000531",
+          "#00225a",
+          "#004087",
+          "#0061b6",
+          "#2e84dd",
+          "#62a9f8",
+          "#92ceff",
+          "#c1f3ff"
+        ]
+      },
+      "selection-blue-dark": {
+        "role": "primary",
+        "displayName": "Selection Blue (dark)",
+        "canonical": "rgba(59, 146, 230, .22)",
+        "tonalRamp": [
+          "#00082d",
+          "#002454",
+          "#004280",
+          "#0263ad",
+          "#3586d3",
+          "#67aaef",
+          "#96ceff",
+          "#c4f3ff"
+        ]
+      },
+      "page-white": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "page-dark": {
+        "role": "neutral",
+        "displayName": "Page Dark",
+        "canonical": "#191919",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sidebar-warm": {
+        "role": "neutral",
+        "displayName": "Warm Sidebar",
+        "canonical": "#f7f7f5",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeec"
+        ]
+      },
+      "sidebar-dark": {
+        "role": "neutral",
+        "displayName": "Warm Sidebar (dark)",
+        "canonical": "#202020",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "callout-gray": {
+        "role": "neutral",
+        "displayName": "Callout Gray",
+        "canonical": "#f1f1ef",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424240",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c7",
+          "#eeeeec"
+        ]
+      },
+      "callout-gray-dark": {
+        "role": "neutral",
+        "displayName": "Callout Gray (dark)",
+        "canonical": "#252525",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#37352f",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Warm Ink (dark)",
+        "canonical": "rgba(255, 255, 255, .86)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#787774",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423f",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#efeeeb"
+        ]
+      },
+      "ink-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Ink (dark)",
+        "canonical": "rgba(255, 255, 255, .62)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink",
+        "canonical": "#73716c",
+        "tonalRamp": [
+          "#0c0b08",
+          "#272521",
+          "#44423d",
+          "#63615c",
+          "#84827d",
+          "#a7a59f",
+          "#cbc9c3",
+          "#f1eee9"
+        ]
+      },
+      "ink-tertiary-dark": {
+        "role": "neutral",
+        "displayName": "Tertiary Ink (dark)",
+        "canonical": "rgba(255, 255, 255, .5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "rgba(55, 53, 47, .09)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "rgba(255, 255, 255, .094)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "rgba(55, 53, 47, .16)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Rule (dark)",
+        "canonical": "rgba(255, 255, 255, .16)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "rgba(55, 53, 47, .06)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "hover-wash-dark": {
+        "role": "neutral",
+        "displayName": "Hover Wash (dark)",
+        "canonical": "rgba(255, 255, 255, .055)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "press-wash": {
+        "role": "neutral",
+        "displayName": "Press Wash",
+        "canonical": "rgba(55, 53, 47, .1)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cbc9c4",
+          "#f0eeea"
+        ]
+      },
+      "press-wash-dark": {
+        "role": "neutral",
+        "displayName": "Press Wash (dark)",
+        "canonical": "rgba(255, 255, 255, .09)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tag-gray-bg": {
+        "role": "tertiary",
+        "displayName": "Gray Tag Background",
+        "canonical": "#ebeced",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#edeeef"
+        ]
+      },
+      "tag-gray": {
+        "role": "tertiary",
+        "displayName": "Gray Tag Ink",
+        "canonical": "#5a5955",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262522",
+          "#43423e",
+          "#62615d",
+          "#83827e",
+          "#a6a5a1",
+          "#cac9c4",
+          "#f0eeea"
+        ]
+      },
+      "tag-gray-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Gray Tag Background (dark)",
+        "canonical": "#373737",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tag-gray-dark": {
+        "role": "tertiary",
+        "displayName": "Gray Tag Ink (dark)",
+        "canonical": "rgba(255, 255, 255, .75)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tag-brown-bg": {
+        "role": "tertiary",
+        "displayName": "Brown Tag Background",
+        "canonical": "#f4eeee",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#282424",
+          "#454141",
+          "#656060",
+          "#868181",
+          "#a9a3a3",
+          "#cdc7c7",
+          "#f3eded"
+        ]
+      },
+      "tag-brown": {
+        "role": "tertiary",
+        "displayName": "Brown Tag Ink",
+        "canonical": "#7a5a48",
+        "tonalRamp": [
+          "#150702",
+          "#332015",
+          "#543c2e",
+          "#785a49",
+          "#9a7b69",
+          "#bb9e8e",
+          "#ddc3b5",
+          "#ffeade"
+        ]
+      },
+      "tag-brown-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Brown Tag Background (dark)",
+        "canonical": "#4a3328",
+        "tonalRamp": [
+          "#130804",
+          "#30211a",
+          "#503d34",
+          "#735b50",
+          "#957c70",
+          "#b6a095",
+          "#d9c4bb",
+          "#fceae3"
+        ]
+      },
+      "tag-brown-dark": {
+        "role": "tertiary",
+        "displayName": "Brown Tag Ink (dark)",
+        "canonical": "#e0b9a2",
+        "tonalRamp": [
+          "#150702",
+          "#342013",
+          "#553b2c",
+          "#795946",
+          "#9c7a66",
+          "#bd9e8c",
+          "#dec3b3",
+          "#ffe9dc"
+        ]
+      },
+      "tag-orange-bg": {
+        "role": "tertiary",
+        "displayName": "Orange Tag Background",
+        "canonical": "#fbecdd",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2b241c",
+          "#4a4036",
+          "#6b5f53",
+          "#8c8073",
+          "#aea397",
+          "#d1c7bd",
+          "#f5ede4"
+        ]
+      },
+      "tag-orange": {
+        "role": "tertiary",
+        "displayName": "Orange Tag Ink",
+        "canonical": "#b0560f",
+        "tonalRamp": [
+          "#210000",
+          "#461000",
+          "#6e2b00",
+          "#994600",
+          "#be6830",
+          "#dd9061",
+          "#fcb890",
+          "#ffe0bf"
+        ]
+      },
+      "tag-orange-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Orange Tag Background (dark)",
+        "canonical": "#5c3b23",
+        "tonalRamp": [
+          "#160701",
+          "#342011",
+          "#563b28",
+          "#7a5942",
+          "#9d7a62",
+          "#bd9e88",
+          "#dfc3b0",
+          "#ffe9da"
+        ]
+      },
+      "tag-orange-dark": {
+        "role": "tertiary",
+        "displayName": "Orange Tag Ink (dark)",
+        "canonical": "#ffb27a",
+        "tonalRamp": [
+          "#1e0200",
+          "#401700",
+          "#663200",
+          "#8e4f17",
+          "#b3703d",
+          "#d2966a",
+          "#f2bc97",
+          "#ffe4c5"
+        ]
+      },
+      "tag-yellow-bg": {
+        "role": "tertiary",
+        "displayName": "Yellow Tag Background",
+        "canonical": "#fbf3db",
+        "tonalRamp": [
+          "#0e0b04",
+          "#292518",
+          "#474232",
+          "#67614e",
+          "#89826e",
+          "#aba593",
+          "#cec9b9",
+          "#f3eee1"
+        ]
+      },
+      "tag-yellow": {
+        "role": "tertiary",
+        "displayName": "Yellow Tag Ink",
+        "canonical": "#8a6a10",
+        "tonalRamp": [
+          "#160800",
+          "#342100",
+          "#563e00",
+          "#7a5c05",
+          "#9c7e34",
+          "#bda264",
+          "#dec793",
+          "#ffedc2"
+        ]
+      },
+      "tag-yellow-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Yellow Tag Background (dark)",
+        "canonical": "#564328",
+        "tonalRamp": [
+          "#120901",
+          "#2f2312",
+          "#4e3f2a",
+          "#715e44",
+          "#937f64",
+          "#b4a28a",
+          "#d6c7b2",
+          "#faecdb"
+        ]
+      },
+      "tag-yellow-dark": {
+        "role": "tertiary",
+        "displayName": "Yellow Tag Ink (dark)",
+        "canonical": "#f0cf72",
+        "tonalRamp": [
+          "#160800",
+          "#342200",
+          "#563e00",
+          "#795d00",
+          "#9c7f23",
+          "#bca35b",
+          "#ddc88b",
+          "#ffedbc"
+        ]
+      },
+      "tag-green-bg": {
+        "role": "tertiary",
+        "displayName": "Green Tag Background",
+        "canonical": "#edf3ec",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232623",
+          "#3f433f",
+          "#5e635d",
+          "#7f847e",
+          "#a2a6a1",
+          "#c6cac6",
+          "#ecf0ec"
+        ]
+      },
+      "tag-green": {
+        "role": "tertiary",
+        "displayName": "Green Tag Ink",
+        "canonical": "#3a7a52",
+        "tonalRamp": [
+          "#001103",
+          "#032e16",
+          "#1b4d2f",
+          "#346f4b",
+          "#56926b",
+          "#80b390",
+          "#aad6b7",
+          "#d5f9df"
+        ]
+      },
+      "tag-green-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Green Tag Background (dark)",
+        "canonical": "#2b4a37",
+        "tonalRamp": [
+          "#020f07",
+          "#172a1e",
+          "#304939",
+          "#4c6956",
+          "#6c8b77",
+          "#91ad9b",
+          "#b8d0c0",
+          "#e0f4e7"
+        ]
+      },
+      "tag-green-dark": {
+        "role": "tertiary",
+        "displayName": "Green Tag Ink (dark)",
+        "canonical": "#8fd1a6",
+        "tonalRamp": [
+          "#001103",
+          "#022e17",
+          "#1b4d30",
+          "#346f4c",
+          "#56926c",
+          "#80b391",
+          "#a9d6b8",
+          "#d4f9e0"
+        ]
+      },
+      "tag-blue-bg": {
+        "role": "tertiary",
+        "displayName": "Blue Tag Background",
+        "canonical": "#e7f3f8",
+        "tonalRamp": [
+          "#080c0e",
+          "#202629",
+          "#3c4347",
+          "#596367",
+          "#7a8488",
+          "#9ea7ab",
+          "#c3cbce",
+          "#e9f0f3"
+        ]
+      },
+      "tag-blue": {
+        "role": "tertiary",
+        "displayName": "Blue Tag Ink",
+        "canonical": "#2a6f97",
+        "tonalRamp": [
+          "#000d1e",
+          "#002840",
+          "#0f4765",
+          "#28688d",
+          "#4c8ab1",
+          "#77accf",
+          "#a3d0ee",
+          "#cff4ff"
+        ]
+      },
+      "tag-blue-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Blue Tag Background (dark)",
+        "canonical": "#1f3d55",
+        "tonalRamp": [
+          "#020c17",
+          "#142736",
+          "#2d4558",
+          "#48657d",
+          "#6886a0",
+          "#8ea9c0",
+          "#b5cce1",
+          "#def1ff"
+        ]
+      },
+      "tag-blue-dark": {
+        "role": "tertiary",
+        "displayName": "Blue Tag Ink (dark)",
+        "canonical": "#8cc6ef",
+        "tonalRamp": [
+          "#000d1d",
+          "#03283e",
+          "#1a4662",
+          "#336789",
+          "#5489ad",
+          "#7eabcc",
+          "#a8cfeb",
+          "#d3f4ff"
+        ]
+      },
+      "tag-purple-bg": {
+        "role": "tertiary",
+        "displayName": "Purple Tag Background",
+        "canonical": "#f6f3f9",
+        "tonalRamp": [
+          "#0c0a0e",
+          "#262428",
+          "#434146",
+          "#626065",
+          "#848186",
+          "#a6a4a9",
+          "#cbc8cd",
+          "#f0edf3"
+        ]
+      },
+      "tag-purple": {
+        "role": "tertiary",
+        "displayName": "Purple Tag Ink",
+        "canonical": "#7b52a8",
+        "tonalRamp": [
+          "#130024",
+          "#2f1549",
+          "#4f2f71",
+          "#714c9b",
+          "#936dc0",
+          "#b493dd",
+          "#d6bafb",
+          "#f9e2ff"
+        ]
+      },
+      "tag-purple-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Purple Tag Background (dark)",
+        "canonical": "#3f2e55",
+        "tonalRamp": [
+          "#0f0718",
+          "#2a1f38",
+          "#483a5b",
+          "#695880",
+          "#8a79a3",
+          "#ac9dc3",
+          "#cfc2e3",
+          "#f3e9ff"
+        ]
+      },
+      "tag-purple-dark": {
+        "role": "tertiary",
+        "displayName": "Purple Tag Ink (dark)",
+        "canonical": "#c9a8ef",
+        "tonalRamp": [
+          "#11031e",
+          "#2d1a40",
+          "#4d3566",
+          "#6f528d",
+          "#9073b1",
+          "#b298d0",
+          "#d4beef",
+          "#f8e5ff"
+        ]
+      },
+      "tag-pink-bg": {
+        "role": "tertiary",
+        "displayName": "Pink Tag Background",
+        "canonical": "#faf1f5",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#282426",
+          "#464043",
+          "#665f62",
+          "#878083",
+          "#aaa3a6",
+          "#cdc7ca",
+          "#f2edef"
+        ]
+      },
+      "tag-pink": {
+        "role": "tertiary",
+        "displayName": "Pink Tag Ink",
+        "canonical": "#a8457a",
+        "tonalRamp": [
+          "#200010",
+          "#45072c",
+          "#6c214b",
+          "#963b6c",
+          "#bc5d8e",
+          "#db86b0",
+          "#fbafd2",
+          "#ffd9f6"
+        ]
+      },
+      "tag-pink-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Pink Tag Background (dark)",
+        "canonical": "#4e2c3c",
+        "tonalRamp": [
+          "#15060d",
+          "#331d27",
+          "#553845",
+          "#785565",
+          "#9b7686",
+          "#bc9aa9",
+          "#dec0cc",
+          "#ffe6f1"
+        ]
+      },
+      "tag-pink-dark": {
+        "role": "tertiary",
+        "displayName": "Pink Tag Ink (dark)",
+        "canonical": "#f2a7c9",
+        "tonalRamp": [
+          "#1b010e",
+          "#3c1529",
+          "#612f47",
+          "#884a68",
+          "#ac6b89",
+          "#cc91ab",
+          "#ecb8cf",
+          "#ffe0f3"
+        ]
+      },
+      "tag-red-bg": {
+        "role": "tertiary",
+        "displayName": "Red Tag Background",
+        "canonical": "#fdebec",
+        "tonalRamp": [
+          "#0f090a",
+          "#2b2223",
+          "#4a3f3f",
+          "#6b5d5e",
+          "#8d7e7f",
+          "#afa1a2",
+          "#d2c6c6",
+          "#f6ecec"
+        ]
+      },
+      "tag-red": {
+        "role": "tertiary",
+        "displayName": "Red Tag Ink",
+        "canonical": "#c4392e",
+        "tonalRamp": [
+          "#290000",
+          "#510000",
+          "#7d0e0a",
+          "#ac2b22",
+          "#d35244",
+          "#f27e70",
+          "#ffaa9b",
+          "#ffd5c8"
+        ]
+      },
+      "tag-red-bg-dark": {
+        "role": "tertiary",
+        "displayName": "Red Tag Background (dark)",
+        "canonical": "#522e2a",
+        "tonalRamp": [
+          "#160605",
+          "#351e1b",
+          "#573935",
+          "#7c5652",
+          "#9f7772",
+          "#bf9b96",
+          "#e1c1bc",
+          "#ffe7e4"
+        ]
+      },
+      "tag-red-dark": {
+        "role": "tertiary",
+        "displayName": "Red Tag Ink (dark)",
+        "canonical": "#ff9a90",
+        "tonalRamp": [
+          "#210000",
+          "#460e0d",
+          "#6d2824",
+          "#98433d",
+          "#be655d",
+          "#dd8c84",
+          "#fcb4ac",
+          "#ffded6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "The date title, one per page; 32px under 760px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings with an inline 14px secondary subtitle."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "To-do titles (500) and body text (400)."
+      },
+      "body-secondary": {
+        "displayName": "Body Secondary",
+        "purpose": "Summaries, callouts, expanded teacher text, empty states."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Sidebar, top bar, property rows, table, toggles, section leads."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Sync stamp, lesson-plan links, footnote, inline notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Select tags, sidebar group headers, counts. Sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "checkbox-fill",
+        "value": "background .12s",
+        "purpose": "Checkbox hover and checked fill."
+      },
+      {
+        "name": "toggle-chevron",
+        "value": "transform .15s ease-out",
+        "purpose": "Toggle chevron rotates 90 degrees on open."
+      },
+      {
+        "name": "sync-spin",
+        "value": "spin 1s linear infinite",
+        "purpose": "Sync icon while syncing; off under prefers-reduced-motion, as are the two transitions."
+      },
+      {
+        "name": "section-jump",
+        "value": "scrollIntoView smooth",
+        "purpose": "Sidebar section links scroll the document."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "760px",
+        "purpose": "At and below: sidebar removed, 32px title, 120px property keys."
+      },
+      {
+        "name": "wide",
+        "value": "1100px",
+        "purpose": "At and above: 96px document gutters."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 4px",
+      "purpose": "Every focusable control."
+    }
+  },
+  "components": [
+    {
+      "name": "Sync Now Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action, top-right of the top bar.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.3-4.9L4 8\"/><path d=\"M4 4v4h4\"/><path d=\"M4 13a8 8 0 0 0 14.3 4.9L20 16\"/><path d=\"M20 20v-4h-4\"/></svg><span>Sync now</span></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 12px; border:0; border-radius:6px; background:var(--blue, #1f72c9); color:#fff; font:500 14px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); cursor:pointer; } .ds-btn-primary:hover { filter:brightness(1.08); } .ds-btn-primary:focus-visible { outline:2px solid var(--blue, #1f72c9); outline-offset:1px; } .ds-btn-primary[disabled] { opacity:.55; cursor:progress; }"
+    },
+    {
+      "name": "Top Bar Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet top-bar controls: Today, previous and next.",
+      "html": "<button class=\"ds-btn-ghost\">Today</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 8px; border:0; border-radius:6px; background:none; color:var(--fg-2, #787774); font:400 14px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); cursor:pointer; } .ds-btn-ghost:hover { background:var(--hover, rgba(55,53,47,.06)); color:var(--fg, #37352f); } .ds-btn-ghost:focus-visible { outline:2px solid var(--blue, #1f72c9); outline-offset:1px; }"
+    },
+    {
+      "name": "Select Tags",
+      "kind": "chip",
+      "refersTo": "select-tag",
+      "description": "Notion select tags: one fixed hue per class, red for tests and urgency, gray for system facts.",
+      "html": "<span class=\"ds-tag ds-blue\">AP Calc</span> <span class=\"ds-tag ds-purple\">AP CSA</span> <span class=\"ds-tag ds-orange\">APUSH</span> <span class=\"ds-tag ds-green\">Physics</span> <span class=\"ds-tag ds-red\">Test</span> <span class=\"ds-tag ds-gray\">4 PM auto</span>",
+      "css": ".ds-tag { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:3px; font:500 12px/1 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); white-space:nowrap; } .ds-blue { background:var(--t-blue-bg, #e7f3f8); color:var(--t-blue, #2a6f97); } .ds-purple { background:var(--t-purple-bg, #f6f3f9); color:var(--t-purple, #7b52a8); } .ds-orange { background:var(--t-orange-bg, #fbecdd); color:var(--t-orange, #b0560f); } .ds-green { background:var(--t-green-bg, #edf3ec); color:var(--t-green, #3a7a52); } .ds-red { background:var(--t-red-bg, #fdebec); color:var(--t-red, #c4392e); } .ds-gray { background:var(--t-gray-bg, #ebeced); color:var(--t-gray, #5a5955); }"
+    },
+    {
+      "name": "To-do Block",
+      "kind": "custom",
+      "refersTo": "checkbox",
+      "description": "The signature block: square checkbox that fills blue, title with class tag, summary, Full assignment toggle.",
+      "html": "<div class=\"ds-todo\"><button class=\"ds-cb\" role=\"checkbox\" aria-checked=\"false\" aria-label=\"Mark done\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.2 4.2L19 7\"/></svg></button><div><div class=\"ds-line\"><span class=\"ds-ttl\">Riemann Sums circuit worksheet</span><span class=\"ds-tag2\">AP Calc</span></div><div class=\"ds-sum\">Finish the worksheet, then check it with the key.</div><details class=\"ds-tg\"><summary><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg><span>Full assignment · Nov 30/Dec 1</span></summary><div class=\"ds-tg-body\">Teacher text goes here.</div></details></div></div><div class=\"ds-todo ds-done\"><button class=\"ds-cb\" role=\"checkbox\" aria-checked=\"true\" aria-label=\"Mark not done\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12.5 4.2 4.2L19 7\"/></svg></button><div><div class=\"ds-line\"><span class=\"ds-ttl\">Log community service hours</span></div><div class=\"ds-sum\">The late deadline is Dec 7.</div></div></div>",
+      "css": ".ds-todo { display:grid; grid-template-columns:28px minmax(0,1fr); padding:3px 2px; font:400 16px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); color:var(--fg, #37352f); } .ds-todo + .ds-todo { margin-top:4px; } .ds-cb { width:16px; height:16px; margin:4px 0 0 4px; padding:0; border:1.5px solid var(--fg, #37352f); border-radius:3px; background:none; display:grid; place-items:center; cursor:pointer; transition:background .12s; } .ds-cb:hover { background:var(--hover, rgba(55,53,47,.06)); } .ds-cb:focus-visible { outline:2px solid var(--blue, #1f72c9); outline-offset:1px; } .ds-cb svg { stroke:#fff; stroke-width:2.4; opacity:0; } .ds-done .ds-cb { background:var(--blue, #1f72c9); border-color:var(--blue, #1f72c9); } .ds-done .ds-cb svg { opacity:1; } .ds-done .ds-ttl { color:var(--fg-3, #73716c); text-decoration:line-through; } .ds-done .ds-sum { color:var(--fg-3, #73716c); } .ds-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-height:24px; } .ds-ttl { font-weight:500; } .ds-tag2 { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:3px; font-size:12px; font-weight:500; line-height:1; background:var(--t-blue-bg, #e7f3f8); color:var(--t-blue, #2a6f97); } .ds-sum { color:var(--fg-2, #787774); font-size:15px; } .ds-tg { margin:2px 0 0 -4px; } .ds-tg > summary { list-style:none; display:inline-flex; align-items:center; gap:4px; padding:1px 6px 1px 2px; border-radius:4px; font-size:14px; color:var(--fg-2, #787774); cursor:pointer; } .ds-tg > summary::-webkit-details-marker { display:none; } .ds-tg > summary:hover { background:var(--hover, rgba(55,53,47,.06)); } .ds-tg > summary svg { transition:transform .15s ease-out; } .ds-tg[open] > summary svg { transform:rotate(90deg); } .ds-tg-body { margin:4px 0 6px 22px; font-size:15px; }"
+    },
+    {
+      "name": "Property Rows",
+      "kind": "custom",
+      "refersTo": "property-row",
+      "description": "Notion page properties under the date title: icon, key, value with tags.",
+      "html": "<div class=\"ds-props\"><div class=\"ds-prop\"><div class=\"ds-k\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 19 11 5h2l5 14\"/><path d=\"M8 14h8\"/></svg><span>Day</span></div><div class=\"ds-v\"><span class=\"ds-tag3\">A day</span></div></div><div class=\"ds-prop\"><div class=\"ds-k\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg><span>Tomorrow</span></div><div class=\"ds-v\">Tue, Dec 1</div></div></div>",
+      "css": ".ds-props { display:flex; flex-direction:column; gap:2px; font:400 14px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); color:var(--fg, #37352f); } .ds-prop { display:grid; grid-template-columns:160px minmax(0,1fr); align-items:center; min-height:34px; } .ds-k { display:flex; align-items:center; gap:6px; color:var(--fg-2, #787774); } .ds-v { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:4px 6px; border-radius:4px; } .ds-tag3 { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:3px; font-size:12px; font-weight:500; line-height:1; background:var(--t-blue-bg, #e7f3f8); color:var(--t-blue, #2a6f97); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Notion sidebar: section links with counts, then class lists with colored squares.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-on\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/></svg><span>Due tomorrow</span><span class=\"ds-count\">3</span></a><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg><span>From today's classes</span><span class=\"ds-count\">2</span></a><div class=\"ds-nav-h\">A day</div><a href=\"#\"><span class=\"ds-dot\" style=\"color:var(--t-blue,#2a6f97)\"></span><span>AP Calculus AB</span></a></nav>",
+      "css": ".ds-nav { width:228px; padding:6px; background:var(--side, #f7f7f5); font:400 14px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); } .ds-nav a { display:flex; align-items:center; gap:8px; padding:4px 10px; min-height:30px; border-radius:6px; color:var(--fg-2, #787774); text-decoration:none; } .ds-nav a:hover { background:var(--hover, rgba(55,53,47,.06)); } .ds-nav a:focus-visible { outline:2px solid var(--blue, #1f72c9); outline-offset:1px; } .ds-nav a.ds-on { background:var(--press, rgba(55,53,47,.1)); color:var(--fg, #37352f); font-weight:500; } .ds-count { margin-left:auto; font-size:12px; color:var(--fg-3, #73716c); font-variant-numeric:tabular-nums; } .ds-nav-h { font-size:12px; font-weight:500; color:var(--fg-3, #73716c); padding:14px 10px 4px; } .ds-dot { width:8px; height:8px; border-radius:2px; margin:0 4px; background:currentColor; }"
+    },
+    {
+      "name": "Callout",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Filled flat block for status: gray neutral, blue for sync progress, red for errors.",
+      "html": "<div class=\"ds-callout\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5M12 8h.01\"/></svg><div>Nothing synced for this day yet. Press Sync now to pull it from Learn@VCS.</div></div>",
+      "css": ".ds-callout { display:flex; gap:10px; align-items:flex-start; background:var(--callout, #f1f1ef); color:var(--fg, #37352f); border-radius:6px; padding:14px 16px; font:400 15px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); } .ds-callout svg { margin-top:3px; flex:0 0 auto; }"
+    },
+    {
+      "name": "Coming Up Table",
+      "kind": "custom",
+      "refersTo": "table-cell",
+      "description": "Thin-ruled Notion database table for quizzes, tests, projects and due dates.",
+      "html": "<table class=\"ds-tbl\"><thead><tr><th>Date</th><th>Name</th><th>Type</th></tr></thead><tbody><tr><td class=\"ds-d\">Wed, Dec 2<span class=\"ds-rel ds-soon\">tomorrow</span></td><td>Ch4 quiz</td><td><span class=\"ds-t\">Quiz</span></td></tr><tr><td class=\"ds-d\">Thu, Dec 3<span class=\"ds-rel\">in 3 days</span></td><td>Writer's notebook</td><td><span class=\"ds-t\">Due</span></td></tr></tbody></table>",
+      "css": ".ds-tbl { width:100%; border-collapse:collapse; border-top:1px solid var(--line, rgba(55,53,47,.09)); font:400 14px/1.5 var(--font, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif); color:var(--fg, #37352f); } .ds-tbl th { text-align:left; font-weight:400; color:var(--fg-2, #787774); padding:7px 8px; border-bottom:1px solid var(--line, rgba(55,53,47,.09)); } .ds-tbl td { padding:7px 8px; border-bottom:1px solid var(--line, rgba(55,53,47,.09)); vertical-align:top; } .ds-tbl th:not(:last-child), .ds-tbl td:not(:last-child) { border-right:1px solid var(--line, rgba(55,53,47,.09)); } .ds-tbl tr:hover td { background:var(--hover, rgba(55,53,47,.06)); } .ds-d { white-space:nowrap; font-variant-numeric:tabular-nums; } .ds-rel { color:var(--fg-3, #73716c); margin-left:6px; } .ds-soon { color:var(--t-red, #c4392e); } .ds-t { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:3px; font-size:12px; font-weight:500; line-height:1; background:var(--t-gray-bg, #ebeced); color:var(--t-gray, #5a5955); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Page in My Own Workspace",
+    "overview": "\n**Creative North Star: \"A Page in My Own Workspace\"**\n\nSynced@VCS is a Notion page, not a dashboard. Each school day is one document: a 72px line-drawn page icon, a 40px date title, three property rows (Day, Tomorrow, Last synced), a hairline divider, then to-do blocks and a thin-ruled database table. The student chose this canon and rejected the generic AI-dashboard look, so the system borrows Notion's workspace language exactly instead of reinterpreting it: warm-neutral ink on white (or near-black in dark), a warm-gray sidebar, the system UI sans, select-tag colors, square blue-fill checkboxes, gray callouts and chevron toggles.\n\nDensity is document density. Content sits in a centered column of at most 900px with generous top air (56px) and wide side gutters on desktop (96px). Hierarchy comes from type size and weight and from ink steps (primary, secondary, tertiary), never from containers. Nothing floats: there are no shadows, no cards and no tiles. Depth is a sidebar tint and translucent hover washes.\n\nOne chromatic voice acts: action blue, for the Sync now button, checked checkboxes, focus rings and selection. Every other color is a Notion select tag, and tags identify things (a class, a day, a kind of deadline); they never act.",
+    "keyCharacteristics": [
+      "One document page per school day; title, properties, divider, blocks.",
+      "Warm-neutral ink steps carry hierarchy; containers do not.",
+      "Action blue is the only interactive color.",
+      "Notion select tags, 20px tall with 3px corners, one fixed color per class.",
+      "Flat: zero shadows; depth is the sidebar tint and hover washes.",
+      "Light and dark are both first-class, swapped as one token set."
+    ],
+    "rules": [
+      {
+        "name": "The One Actor Rule",
+        "body": "Action blue is the only color that means \"you can do something.\" Tag colors never appear on buttons, links or controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Class Owns Its Hue Rule",
+        "body": "Each class keeps one select-tag color everywhere it appears: its to-do tag, its table tag, and its sidebar square. A new class gets an unused hue, never a reused one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pair Swap Rule",
+        "body": "Every color changes as a light/dark pair under the same token. Never hard-code a light value into a component; the only literal is the white label and checkmark on action blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every label, header and tag is sentence case at normal tracking. Group headers are 12px tertiary ink, as in Notion's sidebar; nothing is uppercased or letter-spaced.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Counts and dates in the table use `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Nothing casts a shadow. If an element needs to separate, it gets a tonal fill or a hairline `rule`, the way a Notion block would.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every new view as a document page: icon, title, property rows, divider, then blocks.",
+      "Do use action blue (`action-blue`) only for the primary action, checked state, focus and selection.",
+      "Do keep each class on its own select-tag hue everywhere, and give a new class an unused hue.",
+      "Do separate with hairline rules (`rule`) and tonal fills, never with shadows.",
+      "Do express status with ink steps (primary, secondary, tertiary) and strikethrough, the way the to-do block does.",
+      "Do define every new color as a light/dark pair on the same token."
+    ],
+    "donts": [
+      "Don't add cards, stat tiles, or rounded containers around content; the student rejected the generic dashboard look.",
+      "Don't use pill-shaped badges or count bubbles. Labels are Notion select tags (3px, 20px tall); counts are plain tertiary numbers.",
+      "Don't add `box-shadow` to any surface.",
+      "Don't uppercase or letter-space labels, or put kicker lines above headings.",
+      "Don't introduce a second typeface or a display face; the system UI sans is the whole ramp.",
+      "Don't put a tag color on a button, link or control."
+    ]
+  }
+}
