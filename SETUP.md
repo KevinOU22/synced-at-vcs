@@ -33,4 +33,5 @@ Follow these steps for the person in this folder. Ask before anything you're uns
 4. **Publish the app.** Publish `app/index.html` as a new artifact with the Artifact tool. Use title "Synced@VCS", icon "calendar", and capabilities `{"db": {}, "desktop": {}}`. Put the artifact link in `config.json` as `artifactUrl`.
 5. **First sync.** Follow `scheduled-task.md` once yourself, replacing `{{PROJECT_FOLDER}}` with this folder's absolute path, so the app has data right away.
 6. **Hourly task.** Create a scheduled task with cron `0 15-21 * * 1-5` (every hour 3–9 PM, weekdays). Use the text of `scheduled-task.md` as the prompt, with `{{PROJECT_FOLDER}}` replaced by the absolute path.
-7. Give the person the app link and tell them to click **Install app**.
+7. **Google Calendar (optional).** If the person wants calendar events, have them connect the Google Calendar connector and create six calendars in Google Calendar: Tests and Quizzes, Homework, Projects, Deadlines, School Events, Reminders. Get their ids with list_calendars and save them in `config.json` under `calendars` (keys: tests, homework, projects, deadlines, events, reminders). Step 6 of `scheduled-task.md` then keeps them filled.
+8. Give the person the app link and tell them to click **Install app**.

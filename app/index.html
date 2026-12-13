@@ -340,7 +340,7 @@ details.done-list[open] > summary svg { transform: rotate(90deg); }
     BY_KEY = Object.fromEntries(CLASSES.map((c) => [c.key, c]));
   }
   // Hues belong to classes. Only tests get a color of their own (red); every other label is gray.
-  const KIND = { test: ["Test", "red"], quiz: ["Quiz", "gray"], project: ["Project", "gray"], due: ["Due", "gray"] };
+  const KIND = { test: ["Test", "red"], quiz: ["Quiz", "gray"], project: ["Project", "gray"], due: ["Due", "gray"], event: ["Event", "gray"] };
   const SITE = "https://learn.vcs.net";
 
   // ---------- dates (same parsing as scripts/extract.js) ----------

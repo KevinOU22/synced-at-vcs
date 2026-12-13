@@ -38,5 +38,13 @@
       "courseId": 0,
       "color": "yellow"
     }
-  ]
+  ],
+  "calendars": {
+    "tests": "OPTIONAL: Google Calendar id for Tests and Quizzes",
+    "homework": "OPTIONAL: Google Calendar id for Homework",
+    "projects": "OPTIONAL: Google Calendar id for Projects",
+    "deadlines": "OPTIONAL: Google Calendar id for Deadlines",
+    "events": "OPTIONAL: Google Calendar id for School Events",
+    "reminders": "OPTIONAL: Google Calendar id for Reminders"
+  }
 }
