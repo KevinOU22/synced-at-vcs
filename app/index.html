@@ -254,7 +254,7 @@ details.done-list[open] > summary svg { transform: rotate(90deg); }
     <nav class="nav" id="nav-b"></nav>
     <div class="side-foot">
       <button class="install" id="install" type="button" hidden></button>
-      <span id="side-stamp">Syncs with Learn@VCS every hour, 3 to 9 PM on school days</span>
+      <span id="side-stamp">Syncs with Learn@VCS hourly 2–9 PM on weekdays, and every 3 hours on weekends</span>
     </div>
   </aside>
 
@@ -290,7 +290,7 @@ details.done-list[open] > summary svg { transform: rotate(90deg); }
           <h2 id="coming">Coming up <span class="sub">Quizzes, tests, projects and due dates</span></h2>
           <div id="coming-list"></div>
         </section>
-        <p class="foot">Only the Homework section of each class's Lesson Plans &amp; Homework page counts as homework. Coming up also picks up dates mentioned elsewhere in the lesson. Synced@VCS checks Learn@VCS every hour from 3 to 9 PM on school days.</p>
+        <p class="foot">Only the Homework section of each class's Lesson Plans &amp; Homework page counts as homework. Coming up also picks up dates mentioned elsewhere in the lesson. Synced@VCS checks Learn@VCS every hour from 2 to 9 PM on weekdays, and every 3 hours from 9 AM to 9 PM on weekends.</p>
         </div>
         <div id="view-page" hidden></div>
       </article>
@@ -532,7 +532,7 @@ details.done-list[open] > summary svg { transform: rotate(90deg); }
     tl.replaceChildren(); dl.replaceChildren(); cl.replaceChildren();
     $("tonight-lead").textContent = ""; $("today-lead").textContent = "";
     if (!doc) {
-      const msg = state.loaded ? "Nothing synced for this day yet. Synced@VCS checks Learn@VCS every hour from 3 to 9 PM on school days." : "Loading…";
+      const msg = state.loaded ? "Nothing synced for this day yet. Synced@VCS checks Learn@VCS every hour from 2 to 9 PM on weekdays, and every 3 hours from 9 AM to 9 PM on weekends." : "Loading…";
       tl.append(el("div", "empty", msg)); dl.append(el("div", "empty", "—")); cl.append(el("div", "empty", "—"));
       return;
     }

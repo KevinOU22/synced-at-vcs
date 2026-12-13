@@ -2,14 +2,14 @@
 
 Your Learn@VCS homework, in one Notion-style page. Built for Valley Christian's A/B block schedule.
 
-Every hour from 3 to 9 PM on school days, Synced@VCS reads the **Homework** section of each class's *Lesson Plans & Homework* page on [Learn@VCS](https://learn.vcs.net). It shows:
+Every hour from 2 to 9 PM on weekdays (and every 3 hours, 9 AM–9 PM, on weekends), Synced@VCS reads the **Homework** section of each class's *Lesson Plans & Homework* page on [Learn@VCS](https://learn.vcs.net). It shows:
 
 - **Due tomorrow:** homework from the last lesson of each of tomorrow's classes.
 - **From today's classes:** what today's classes assigned.
 - **Coming up:** quizzes, tests, projects and due dates across both days, including ones mentioned outside the Homework section.
 - **Checkboxes** that stay checked, a short title and summary for each assignment, and the teacher's full text with links.
 - **Class pages:** click a class to see its homework, a timeline of the next few class days (homework due, quizzes, tests), recent lessons, and the lesson plan link.
-- **Google Calendar (optional):** all-day events in separate calendars (Tests and Quizzes, Homework, Projects, Deadlines, School Events, Reminders) on the day each thing is due, updated every hour without duplicates.
+- **Google Calendar (optional):** all-day events in separate calendars (Tests and Quizzes, Homework, Projects, Deadlines, School Events, Reminders) on the day each thing is due, updated on every sync without duplicates.
 - **Reminders and Notes:** your own to-dos (ones due tomorrow also show under Due tomorrow) and free-form notes, saved in your app.
 
 It runs inside the Claude desktop app as a Claude artifact. You can install it as a Mac app with its own Dock icon, and the badge counts what's left for tonight.

@@ -19,7 +19,7 @@ Synced@VCS runs inside your own Claude account. These steps make you a private c
 5. **Tell Claude your A day and B day classes.**
 6. When Claude is done, open the Synced@VCS link it gives you and click **Install app** in the top bar. That makes it a Mac app with its own Dock icon.
 
-From then on, it syncs every hour from 3 to 9 PM on school days, while the Claude app is open.
+From then on, it syncs every hour from 2 to 9 PM on weekdays and every 3 hours from 9 AM to 9 PM on weekends, while the Claude app is open.
 
 ---
 
@@ -32,6 +32,6 @@ Follow these steps for the person in this folder. Ask before anything you're uns
 3. **Test the extractor.** On a learn.vcs.net tab, run `window.__VCS_CLASSES = <classes from config.json>;` followed by the full contents of `scripts/extract.js` with the browser's javascript tool. Check that every class returns `status: "ok"` with a sensible `lessonTitle`. Their teachers should use a "Lesson Plans & Homework" tab with "Quarter N" books, one page per date.
 4. **Publish the app.** Publish `app/index.html` as a new artifact with the Artifact tool. Use title "Synced@VCS", icon "calendar", and capabilities `{"db": {}, "desktop": {}}`. Put the artifact link in `config.json` as `artifactUrl`.
 5. **First sync.** Follow `scheduled-task.md` once yourself, replacing `{{PROJECT_FOLDER}}` with this folder's absolute path, so the app has data right away.
-6. **Hourly task.** Create a scheduled task with cron `0 15-21 * * 1-5` (every hour 3–9 PM, weekdays). Use the text of `scheduled-task.md` as the prompt, with `{{PROJECT_FOLDER}}` replaced by the absolute path.
+6. **Scheduled tasks.** Create two scheduled tasks with the text of `scheduled-task.md` as the prompt (`{{PROJECT_FOLDER}}` replaced by the absolute path): weekdays with cron `0 14-21 * * 1-5` (hourly 2–9 PM) and weekends with cron `0 9,12,15,18,21 * * 0,6` (every 3 hours, 9 AM–9 PM). Weekend runs re-check Friday's lessons.
 7. **Google Calendar (optional).** If the person wants calendar events, have them connect the Google Calendar connector and create six calendars in Google Calendar: Tests and Quizzes, Homework, Projects, Deadlines, School Events, Reminders. Get their ids with list_calendars and save them in `config.json` under `calendars` (keys: tests, homework, projects, deadlines, events, reminders). Step 6 of `scheduled-task.md` then keeps them filled.
 8. Give the person the app link and tell them to click **Install app**.
